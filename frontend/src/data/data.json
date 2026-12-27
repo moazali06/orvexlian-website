@@ -1,0 +1,68 @@
+[
+  {
+    "type": "service",
+    "title": "Software Development",
+    "desc": "We design and build scalable, secure, and high-performance software solutions tailored to your business needs.",
+    "img": "/img/Software Development.webp"
+  },
+  {
+    "type": "service",
+    "title": "Digital Marketing",
+    "desc": "We help brands grow with data-driven marketing strategies that increase reach, engagement, and conversions.",
+    "img": "/img/Digital Marketing-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Web Development",
+    "desc": "We create modern, responsive, and fast web applications using the latest technologies.",
+    "img": "/img/Web Development-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Staff Augmentation",
+    "desc": "We provide skilled IT professionals to extend your development team and accelerate delivery.",
+    "img": "/img/Staff Augmentation-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Mobile App Development",
+    "desc": "We build high-quality Android and iOS applications with smooth performance and intuitive UI.",
+    "img": "/img/Mobile App Development-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Graphic Designing",
+    "desc": "We craft visually compelling designs that strengthen your brand identity and communication.",
+    "img": "/img/Graphic-Designing-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Artificial Intelligence",
+    "desc": "We develop AI-powered solutions to automate processes and enhance decision-making.",
+    "img": "/img/Artificial Intelligence-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Machine Learning",
+    "desc": "We build intelligent models that learn from data and deliver predictive insights.",
+    "img": "/img/Machine-Learning-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "DevOps",
+    "desc": "We streamline development and deployment pipelines for faster and reliable releases.",
+    "img": "/img/DevOps-Service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Blockchain",
+    "desc": "We develop secure and transparent blockchain-based applications and smart contracts.",
+    "img": "/img/Blockchain-service.webp"
+  },
+  {
+    "type": "service",
+    "title": "Automation",
+    "desc": "We automate repetitive business processes to improve efficiency and reduce operational cost.",
+    "img": "/img/Automation-service.webp"
+  }
+]

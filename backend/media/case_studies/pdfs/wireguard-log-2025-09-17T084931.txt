@@ -1,0 +1,169 @@
+2025-08-10 13:33:01.544697: [MGR] Starting WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-10 13:33:01.558834: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-10 14:39:18.350547: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-10 14:39:19.894965: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-10 14:39:25.684269: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-10 21:37:48.739001: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-10 21:38:58.096656: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-10 21:41:02.987827: [MGR] Update checker: The operation timed out
+2025-08-10 22:16:53.669557: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-10 22:16:54.675871: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-10 22:16:55.432562: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-10 22:16:56.437791: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-10 22:16:56.437791: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1: Session has logged out
+2025-08-11 22:09:47.529408: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-12 03:31:33.457121: [MGR] Update checker: The server name or address could not be resolved
+2025-08-12 08:34:48.551196: [MGR] Update checker: The server name or address could not be resolved
+2025-08-12 14:37:33.645276: [MGR] Update checker: The server name or address could not be resolved
+2025-08-12 15:29:08.591648: [MGR] Update checker: The server name or address could not be resolved
+2025-08-12 17:49:58.467924: [MGR] Update checker: The server name or address could not be resolved
+2025-08-12 18:18:57.298055: [MGR] Update checker: The server name or address could not be resolved
+2025-08-14 21:02:28.328818: [MGR] Update checker: The server name or address could not be resolved
+2025-08-14 22:22:22.253422: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-14 22:22:23.254116: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-14 22:22:28.308911: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-14 22:22:29.324777: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-14 22:22:29.324951: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2: Session has logged out
+2025-08-14 22:23:25.651274: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-14 22:23:25.824692: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-14 22:23:41.328744: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-14 22:23:42.347352: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-14 22:23:51.422177: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-14 22:23:52.423609: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-14 22:23:52.423609: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1: Session has logged out
+2025-08-16 22:07:12.417889: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-16 22:07:12.791641: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-17 06:20:42.469274: [MGR] Update checker: The server name or address could not be resolved
+2025-08-17 22:01:09.972880: [MGR] Update checker: The server name or address could not be resolved
+2025-08-18 22:23:56.802899: [MGR] Update checker: The server name or address could not be resolved
+2025-08-20 06:37:16.235521: [MGR] Update checker: The server name or address could not be resolved
+2025-08-20 21:21:09.021228: [MGR] Update checker: The server name or address could not be resolved
+2025-08-22 15:57:53.049922: [MGR] Update checker: The server name or address could not be resolved
+2025-08-22 16:24:48.756473: [MGR] Update checker: The server name or address could not be resolved
+2025-08-22 16:54:24.649833: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 11:02:03.165707: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 11:29:03.664865: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 11:57:16.854880: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 15:08:30.712241: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 15:36:45.819785: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 16:06:04.548867: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 16:38:47.599120: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 16:43:25.938781: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-23 16:43:26.967184: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-23 16:43:27.297695: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-23 16:43:28.298045: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-23 16:43:29.380919: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-23 16:43:30.388614: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-23 16:43:30.388614: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1: Session has logged out
+2025-08-23 17:15:39.646406: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 17:15:40.884687: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-23 20:19:36.380159: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 20:46:25.966132: [MGR] Update checker: The server name or address could not be resolved
+2025-08-23 21:56:49.254196: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 06:44:34.268128: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 07:22:45.098950: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-24 07:22:46.102484: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-24 07:22:46.393553: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-24 07:22:47.394208: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-24 07:22:47.481781: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-08-24 07:22:48.487755: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-08-24 07:22:48.487755: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2: Session has logged out
+2025-08-24 07:36:14.851085: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 3
+2025-08-24 08:11:18.579231: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 08:32:28.495324: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 3 with status 40010004
+2025-08-24 08:32:29.510943: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 3
+2025-08-24 08:32:34.738195: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 3 with status 40010004
+2025-08-24 08:32:35.753387: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 3
+2025-08-24 08:32:35.753387: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 3: Session has logged out
+2025-08-24 10:20:04.657378: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 10:20:05.733312: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 4
+2025-08-24 10:48:36.483963: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 11:18:19.711938: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 11:43:20.229186: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 12:09:38.762392: [MGR] Update checker: The server name or address could not be resolved
+2025-08-24 20:43:23.616428: [MGR] Update checker: The server name or address could not be resolved
+2025-08-25 08:05:19.067615: [MGR] Update checker: The server name or address could not be resolved
+2025-08-25 17:14:44.391793: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 4 with status 40010004
+2025-08-25 17:14:45.396497: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 4
+2025-08-25 17:14:45.764282: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 4 with status 40010004
+2025-08-25 17:14:46.783659: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 4
+2025-08-25 17:14:47.676443: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 4 with status 40010004
+2025-08-25 17:14:48.687468: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 4
+2025-08-25 17:14:48.687556: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 4: Session has logged out
+2025-08-25 17:16:41.168033: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-25 17:17:45.555150: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-27 21:19:12.135166: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-27 21:19:32.425653: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-27 21:22:03.934187: [MGR] Update checker: The server name or address could not be resolved
+2025-08-28 06:17:14.894186: [MGR] Update checker: The server name or address could not be resolved
+2025-08-28 21:22:01.694089: [MGR] Update checker: The server name or address could not be resolved
+2025-08-29 06:55:39.299994: [MGR] Update checker: The server name or address could not be resolved
+2025-08-29 22:51:33.903967: [MGR] Update checker: The server name or address could not be resolved
+2025-08-30 21:04:11.004041: [MGR] Update checker: The server name or address could not be resolved
+2025-08-31 06:43:53.061505: [MGR] Update checker: The server name or address could not be resolved
+2025-08-31 13:45:04.135892: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-31 13:45:05.136610: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-31 13:45:05.794451: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-31 13:45:06.809017: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-31 13:45:06.809017: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1: Session has logged out
+2025-08-31 13:45:58.624583: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-08-31 13:45:59.010064: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-31 20:00:52.730393: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-31 20:00:53.738376: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-31 20:00:54.045562: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-31 20:00:55.056444: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-31 20:00:59.626458: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-08-31 20:01:00.641923: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-08-31 20:01:00.641923: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1: Session has logged out
+2025-08-31 20:31:37.173839: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-09-01 06:44:49.108055: [MGR] Update checker: The server name or address could not be resolved
+2025-09-01 09:43:50.407792: [MGR] Update checker: The server name or address could not be resolved
+2025-09-01 11:39:29.952763: [MGR] Update checker: The server name or address could not be resolved
+2025-09-01 11:41:07.912701: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-09-01 11:41:10.351869: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-09-01 11:41:10.351869: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2: Session has logged out
+2025-09-01 21:34:55.732323: [MGR] Update checker: The server name or address could not be resolved
+2025-09-01 21:40:17.320215: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 3
+2025-09-01 22:14:43.125487: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 3 with status 40010004
+2025-09-01 22:14:44.130393: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 3
+2025-09-01 22:14:49.549007: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 3 with status 40010004
+2025-09-01 22:14:50.559662: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 3
+2025-09-01 22:14:50.559662: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 3: Session has logged out
+2025-09-01 22:16:47.099579: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-01 22:18:11.064057: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-02 06:20:37.521245: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-09-02 06:20:38.212865: [MGR] Update checker: The server name or address could not be resolved
+2025-09-02 07:47:46.758982: [MGR] Update checker: The server name or address could not be resolved
+2025-09-02 20:00:47.077541: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-09-02 20:00:48.089566: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-09-02 20:00:53.710247: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2 with status 40010004
+2025-09-02 20:00:54.724316: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 2
+2025-09-02 20:00:54.724316: [MGR] Unable to start manager UI process for user 'OTS@DESKTOP-HKKDJFD' for session 2: Session has logged out
+2025-09-03 07:51:53.710591: [MGR] Update checker: The server name or address could not be resolved
+2025-09-03 07:51:55.555230: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-09-04 06:52:02.807001: [MGR] Update checker: The server name or address could not be resolved
+2025-09-04 07:47:35.331987: [MGR] Update checker: The server name or address could not be resolved
+2025-09-05 11:09:54.935497: [MGR] Update checker: The server name or address could not be resolved
+2025-09-05 22:11:03.776837: [MGR] Update checker: The server name or address could not be resolved
+2025-09-07 07:57:35.676486: [MGR] Update checker: The server name or address could not be resolved
+2025-09-07 07:58:41.491383: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 40010004
+2025-09-07 07:58:46.199347: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-09-07 07:58:46.237184: [MGR] Exited UI process for user 'OTS@DESKTOP-HKKDJFD' for session 1 with status 1
+2025-09-11 09:34:11.342785: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-11 09:35:20.500157: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-11 09:36:37.228153: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-12 12:51:27.608545: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-12 12:54:19.915890: [MGR] Update checker: The server name or address could not be resolved
+2025-09-12 13:00:17.808206: [MGR] Update checker: The server name or address could not be resolved
+2025-09-12 13:34:33.154043: [MGR] Update checker: The server name or address could not be resolved
+2025-09-12 13:59:51.766331: [MGR] Update checker: The server name or address could not be resolved
+2025-09-14 18:49:50.341861: [MGR] Starting at boot WireGuard/0.5.3 (Windows 10.0.19045; amd64)
+2025-09-14 18:53:52.075811: [MGR] Update checker: The server name or address could not be resolved
+2025-09-14 18:59:11.395887: [MGR] Update checker: The server name or address could not be resolved
+2025-09-14 20:13:11.603743: [MGR] Starting UI process for user ‘OTS@DESKTOP-HKKDJFD’ for session 1
+2025-09-14 20:13:11.650085: [MGR] Update checker: The server name or address could not be resolved
+2025-09-15 21:04:44.548009: [MGR] Update checker: The server name or address could not be resolved
+2025-09-15 21:31:24.427749: [MGR] Update checker: The server name or address could not be resolved
+2025-09-16 05:37:15.856282: [MGR] Update checker: The server name or address could not be resolved
+2025-09-17 07:17:34.819704: [MGR] Update checker: The server name or address could not be resolved
+2025-09-17 07:47:47.893999: [MGR] Update checker: The server name or address could not be resolved
