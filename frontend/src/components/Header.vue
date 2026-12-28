@@ -20,7 +20,6 @@ const navLinks = [
       { name: 'Ecommerce Solutions', href: '/services/ecommerce' },
       { name: 'Staff Augmentation', href: '/services/staff-augmentation' },
       { name: 'Graphic Designing', href: '/services/graphic-designing' },
-      { name: 'Digital Marketing', href: '/services/digital-marketing' },
       { name: 'B2B', href: '/services/b2b' },
     ]
   },
