@@ -37,11 +37,37 @@ const stats = ref([
 
 // EXPERTS — from API
 const experts = ref([])
-const fallbackExpertImg = Office
 
-// Helper to normalize relative/absolute media URLs safely
-const resolveMediaUrl = (url) => {
-  if (!url) return fallbackExpertImg
+const makeInitialsAvatar = (name = 'Expert') => {
+  const initials = name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('') || 'OX'
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22D3EE"/>
+          <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+      </defs>
+      <rect width="240" height="240" rx="120" fill="#0F172A"/>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="url(#g)" stroke-width="6"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+        fill="#FFFFFF" font-family="Arial, sans-serif" font-size="72" font-weight="700">
+        ${initials}
+      </text>
+    </svg>
+  `.trim()
+
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
+}
+
+const resolveMediaUrl = (url, name) => {
+  if (!url) return makeInitialsAvatar(name)
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
     return url
   }
@@ -51,10 +77,10 @@ const resolveMediaUrl = (url) => {
   return `${origin}${url.startsWith('/') ? '' : '/'}${url}`
 }
 
-const onExpertImgError = (e) => {
+const onExpertImgError = (e, expert) => {
   if (e?.target?.dataset?.fallbackApplied) return
   e.target.dataset.fallbackApplied = '1'
-  e.target.src = fallbackExpertImg
+  e.target.src = makeInitialsAvatar(expert?.name)
 }
 
 // COUNTER
@@ -90,7 +116,7 @@ onMounted(async () => {
     const list = Array.isArray(res.data) ? res.data : (res.data?.results || [])
     experts.value = list.map((item) => ({
       ...item,
-      image: resolveMediaUrl(item.image)
+      image: resolveMediaUrl(item.image, item.name)
     }))
   } catch (error) {
     console.error('Failed to load experts:', error)
@@ -310,10 +336,10 @@ onMounted(async () => {
 
               <div class="expert-img-container">
                 <img
-                  :src="expert.image || fallbackExpertImg"
+                  :src="expert.image || makeInitialsAvatar(expert.name)"
                   :alt="expert.name"
                   class="expert-img"
-                  @error="onExpertImgError"
+                  @error="(e) => onExpertImgError(e, expert)"
                 />
               </div>
 
