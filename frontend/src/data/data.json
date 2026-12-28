@@ -7,12 +7,6 @@
   },
   {
     "type": "service",
-    "title": "Digital Marketing",
-    "desc": "We help brands grow with data-driven marketing strategies that increase reach, engagement, and conversions.",
-    "img": "/img/Digital Marketing-Service.webp"
-  },
-  {
-    "type": "service",
     "title": "Web Development",
     "desc": "We create modern, responsive, and fast web applications using the latest technologies.",
     "img": "/img/Web Development-Service.webp"

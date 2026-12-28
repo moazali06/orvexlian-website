@@ -608,11 +608,6 @@ export const aboutserviceData= [
     "points": ["Android Apps", "iOS Apps", "Cross Platform Apps"]
   },
   {
-    "title": "Digital Marketing",
-    "desc": "We help brands grow online with result-driven digital marketing strategies and campaigns.",
-    "points": ["Social Media Marketing", "SEO Optimization", "Paid Advertising"]
-  },
-  {
     "title": "Graphic Designing",
     "desc": "We craft visually appealing and creative designs that strengthen your brand identity.",
     "points": ["Brand Identity", "UI/UX Design", "Marketing Creatives"]
