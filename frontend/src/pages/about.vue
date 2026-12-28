@@ -13,6 +13,7 @@ import azhanImg from '../assets/img/experts/muhammad-azhan.png'
 import imanImg from '../assets/img/experts/iman-fatima.png'
 import moazImg from '../assets/img/experts/moaz-ali.png'
 import burhanImg from '../assets/img/experts/muhammad-burhan.png'
+import ahsanAliImg from '../assets/img/experts/ahsan-ali.png'
 
 // Component Imports
 import ContactForm from '../components/ContactForm.vue'
@@ -37,11 +38,13 @@ const localExpertImagesByName = {
   'muhammad azhan': azhanImg,
   'iman fatima': imanImg,
   'moaz ali': moazImg,
-  'muhammad burhan': burhanImg
+  'muhammad burhan': burhanImg,
+  'ahsan ali': ahsanAliImg
 }
 
 // Optional DB id mapping (agar zaroorat ho to IDs fill karein)
 const localExpertImagesById = {
+  // 1: azhanImg,
   // 5: imanImg,
 }
 
