@@ -1,7 +1,15 @@
 import axios from "axios";
 
+const rawBaseUrl =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://orvexlian-website.onrender.com/api/";
+
+const normalizedBaseUrl = rawBaseUrl.endsWith("/")
+  ? rawBaseUrl
+  : `${rawBaseUrl}/`;
+
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000/api/",
+  baseURL: normalizedBaseUrl,
 });
 
 // 🔐 REQUEST INTERCEPTOR (Attach Token)
