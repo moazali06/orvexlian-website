@@ -8,6 +8,12 @@ import API from '../services/api'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
+// Local static expert images (Render restart safe)
+import azhanImg from '../assets/img/experts/muhammad-azhan.webp'
+import imanImg from '../assets/img/experts/iman-fatima.webp'
+import moazImg from '../assets/img/experts/moaz-ali.webp'
+import burhanImg from '../assets/img/experts/muhammad-burhan.webp'
+
 // Component Imports
 import ContactForm from '../components/ContactForm.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
@@ -19,6 +25,25 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 
 const modules = [Autoplay, Navigation, Pagination]
+
+const normalizeKey = (value = '') =>
+  value
+    .toString()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+
+const localExpertImagesByName = {
+  'muhammad azhan': azhanImg,
+  'iman fatima': imanImg,
+  'moaz ali': moazImg,
+  'muhammad burhan': burhanImg
+}
+
+// Optional DB id mapping (agar zaroorat ho to IDs fill karein)
+const localExpertImagesById = {
+  // 5: imanImg,
+}
 
 // WHY SECTION
 const whyVisible = ref(false)
@@ -35,16 +60,17 @@ const stats = ref([
   { target: 10, suffix: '+', label: 'PROFESSIONAL', sub: 'GUIDES', value: 0 }
 ])
 
-// EXPERTS — from API
+// EXPERTS — from API with local asset priority
 const experts = ref([])
 
 const makeInitialsAvatar = (name = 'Expert') => {
-  const initials = name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join('') || 'OX'
+  const initials =
+    name
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join('') || 'OX'
 
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
@@ -66,8 +92,8 @@ const makeInitialsAvatar = (name = 'Expert') => {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 
-const resolveMediaUrl = (url, name) => {
-  if (!url) return makeInitialsAvatar(name)
+const resolveMediaUrl = (url) => {
+  if (!url) return ''
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
     return url
   }
@@ -77,10 +103,24 @@ const resolveMediaUrl = (url, name) => {
   return `${origin}${url.startsWith('/') ? '' : '/'}${url}`
 }
 
+const resolveExpertImage = (expert) => {
+  if (expert?.id != null && localExpertImagesById[expert.id]) {
+    return localExpertImagesById[expert.id]
+  }
+  const key = normalizeKey(expert?.name)
+  if (key && localExpertImagesByName[key]) {
+    return localExpertImagesByName[key]
+  }
+  const remoteUrl = resolveMediaUrl(expert?.image)
+  return remoteUrl || makeInitialsAvatar(expert?.name)
+}
+
 const onExpertImgError = (e, expert) => {
   if (e?.target?.dataset?.fallbackApplied) return
   e.target.dataset.fallbackApplied = '1'
-  e.target.src = makeInitialsAvatar(expert?.name)
+  const localFallback =
+    localExpertImagesById[expert?.id] || localExpertImagesByName[normalizeKey(expert?.name)]
+  e.target.src = localFallback || makeInitialsAvatar(expert?.name)
 }
 
 // COUNTER
@@ -113,10 +153,10 @@ onMounted(async () => {
 
   try {
     const res = await API.get('experts/')
-    const list = Array.isArray(res.data) ? res.data : (res.data?.results || [])
+    const list = Array.isArray(res.data) ? res.data : res.data?.results || []
     experts.value = list.map((item) => ({
       ...item,
-      image: resolveMediaUrl(item.image, item.name)
+      image: resolveExpertImage(item)
     }))
   } catch (error) {
     console.error('Failed to load experts:', error)
