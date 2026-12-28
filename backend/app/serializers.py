@@ -6,10 +6,20 @@ from django.contrib.auth.password_validation import validate_password
 
 
 class ExpertSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
     class Meta:
         model = Expert
         fields = '__all__'
 
+    def get_image(self, obj):
+        if not obj.image:
+            return None
+        url = obj.image.url
+        if url.startswith('http://') or url.startswith('https://'):
+            return url
+        request = self.context.get('request')
+        return request.build_absolute_uri(url) if request else url
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
