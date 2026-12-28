@@ -1,21 +1,37 @@
+<script setup>
+import titleLogo from '../assets/img/Title-Logo.webp'
+import facebookIcon from '../assets/img/facebook.webp'
+import linkedinIcon from '../assets/img/linkedin.webp'
+import youtubeIcon from '../assets/img/youtube.webp'
+import instagramIcon from '../assets/img/instagram.webp'
+</script>
+
 <template>
   <footer class="footer-section">
     <div class="footer-container">
-      
       <!-- TOP GRID -->
       <div class="footer-grid">
-        
         <!-- BRAND INFO -->
         <div class="footer-brand">
-          <h2 class="footer-logo">Tech <span>Hyves</span></h2>
+          <a href="/" class="footer-logo-link" aria-label="ORVEXLIAN Home">
+            <img :src="titleLogo" alt="ORVEXLIAN Logo" class="footer-logo-img" />
+          </a>
           <p class="footer-about">
             A leading software house delivering innovative and scalable solutions tailored to business needs. Specializing in AI, Web, and Mobile development.
           </p>
           <div class="social-links">
-            <a href="#" class="social-icon">FB</a>
-            <a href="#" class="social-icon">LI</a>
-            <a href="#" class="social-icon">TW</a>
-            <a href="#" class="social-icon">IG</a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <img :src="facebookIcon" alt="Facebook" class="social-icon-img" />
+            </a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <img :src="linkedinIcon" alt="LinkedIn" class="social-icon-img" />
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <img :src="instagramIcon" alt="Instagram" class="social-icon-img" />
+            </a>
+            <a href="#" class="social-icon" aria-label="Youtube">
+              <img :src="youtubeIcon" alt="Youtube" class="social-icon-img" />
+            </a>
           </div>
         </div>
 
@@ -46,23 +62,21 @@
           <p class="newsletter-text">Subscribe to get the latest tech insights.</p>
           <div class="newsletter-form">
             <input type="email" placeholder="Email Address" class="newsletter-input" />
-            <button class="newsletter-btn">Join</button>
+            <button type="button" class="newsletter-btn">Join</button>
           </div>
         </div>
-
       </div>
 
       <!-- BOTTOM BAR -->
       <div class="footer-bottom">
-        <p>&copy; 2026 Tech Hyves. All Rights Reserved.</p>
+        <p>&copy; 2026 ORVEXLIAN. All Rights Reserved.</p>
         <div class="bottom-links">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
         </div>
       </div>
-
     </div>
-    
+
     <!-- Background Decor -->
     <div class="footer-glow"></div>
   </footer>
@@ -70,16 +84,16 @@
 
 <style scoped>
 .footer-section {
+  --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-glow: 0 0 22px rgba(139, 92, 246, 0.45);
   width: 100%;
-  /* Match exactly with your main background variable */
-  background: var(--bg); 
+  background: var(--bg);
   padding: 100px 20px 40px;
   position: relative;
   overflow: hidden;
-  /* REMOVE the solid border-top that causes the cut */
-  border-top: none; 
+  border-top: none;
 }
-/* Add a Top Gradient Glow to blend the previous section into the footer */
+
 .footer-section::before {
   content: '';
   position: absolute;
@@ -88,23 +102,25 @@
   width: 100%;
   height: 1px;
   background: linear-gradient(
-    90deg, 
-    transparent 0%, 
-    rgba(34, 211, 238, 0.2) 50%, 
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.45) 50%,
+    rgba(139, 92, 246, 0.45) 50%,
     transparent 100%
   );
 }
+
 .footer-glow {
   position: absolute;
-  top: -100px; /* Move it up to overlap the previous section */
+  top: -100px;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   height: 400px;
-  /* Use a softer radial gradient for blending */
   background: radial-gradient(
-    circle at center, 
-    rgba(59, 130, 246, 0.08) 0%, 
+    circle at center,
+    rgba(139, 92, 246, 0.14) 0%,
+    rgba(34, 211, 238, 0.06) 45%,
     transparent 70%
   );
   pointer-events: none;
@@ -126,17 +142,16 @@
 }
 
 /* BRAND STYLING */
-.footer-logo {
-  font-size: 28px;
-  font-weight: 800;
-  color: white;
+.footer-logo-link {
+  display: inline-block;
   margin-bottom: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-.footer-logo span {
-  color: #22D3EE;
+.footer-logo-img {
+  height: 45px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .footer-about {
@@ -148,7 +163,7 @@
 
 /* LINKS STYLING */
 .footer-heading {
-  color: white;
+  color: #FFFFFF;
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 25px;
@@ -160,9 +175,9 @@
   position: absolute;
   left: 0;
   bottom: -8px;
-  width: 30px;
+  width: 34px;
   height: 2px;
-  background: #22D3EE;
+  background: var(--brand-gradient);
 }
 
 .footer-links ul {
@@ -196,34 +211,41 @@
 .newsletter-form {
   display: flex;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.32);
   padding: 5px;
   border-radius: 12px;
+  transition: border-color 0.25s ease;
+}
+
+.newsletter-form:focus-within {
+  border-color: #22D3EE;
 }
 
 .newsletter-input {
   background: transparent;
   border: none;
   padding: 10px 15px;
-  color: white;
+  color: #FFFFFF;
   width: 100%;
   outline: none;
   font-size: 14px;
 }
 
 .newsletter-btn {
-  background: linear-gradient(90deg, #22D3EE, #3B82F6);
-  border: none;
-  color: white;
+  background: var(--brand-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
   padding: 10px 20px;
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .newsletter-btn:hover {
-  box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+  box-shadow: var(--brand-glow);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 /* SOCIALS */
@@ -236,20 +258,28 @@
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 10px;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.social-icon-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.95;
   transition: 0.3s;
 }
 
 .social-icon:hover {
-  background: #22D3EE;
+  background: var(--brand-gradient);
   border-color: #22D3EE;
+  box-shadow: var(--brand-glow);
   transform: translateY(-3px);
 }
 
@@ -272,18 +302,11 @@
 .bottom-links a {
   color: #6b7280;
   text-decoration: none;
+  transition: 0.25s;
 }
 
-/* DECOR */
-.footer-glow {
-  position: absolute;
-  bottom: -150px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  height: 300px;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.05) 0%, transparent 70%);
-  pointer-events: none;
+.bottom-links a:hover {
+  color: #22D3EE;
 }
 
 /* RESPONSIVE */
@@ -298,16 +321,20 @@
     grid-template-columns: 1fr;
     text-align: center;
   }
-  
+
+  .footer-logo-img {
+    margin: 0 auto;
+  }
+
   .footer-heading::after {
     left: 50%;
     transform: translateX(-50%);
   }
-  
+
   .social-links {
     justify-content: center;
   }
-  
+
   .footer-bottom {
     flex-direction: column;
     gap: 15px;

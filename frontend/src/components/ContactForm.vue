@@ -223,13 +223,20 @@ const handleSubmit = async () => {
 
 /* SECTION */
 .btn-primary {
-  background: linear-gradient(90deg, #22D3EE, #3B82F6);
-  color: white;
+  background: linear-gradient(90deg, #6366F1, #2563EB, #8B5CF6);
+  color: #FFFFFF;
   border-radius: 10px;
   font-weight: 700;
   padding: 10px 18px;
   cursor: pointer;
   border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow-indigo, 0 0 20px rgba(99, 102, 241, 0.45));
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
 .form-section {
@@ -302,7 +309,7 @@ const handleSubmit = async () => {
 }
 
 .form-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);  /* ✅ placeholder fix */
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .form-input option {

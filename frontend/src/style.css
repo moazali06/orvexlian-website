@@ -5,22 +5,25 @@
 :root {
   /* Brand Colors */
   --primary: #0A192F;
-  --secondary: #3B82F6;
-  --accent: #22D3EE;
+  --secondary: #2563EB;      /* Royal Blue */
+  --tertiary: #8B5CF6;       /* Violet */
+  --accent: #22D3EE;         /* Cyan */
+  --ink-inverse: #FFFFFF;
 
-  /* Background System */
+  /* Background System (Unchanged) */
   --bg: #020617;
   --surface: #0F172A;
   --surface-2: #111C33;
 
   /* Text */
-  --text-primary: #E2E8F0;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
 
   /* Border + Effects */
   --border: #1E293B;
   --glow: rgba(34, 211, 238, 0.35);
+  --glow-indigo: rgba(99, 102, 241, 0.45);
   --shadow: rgba(0, 0, 0, 0.4);
 
   /* Spacing */
@@ -44,7 +47,7 @@
   --text-2xl: 32px;
   --text-3xl: 40px;
   --text-4xl: 56px;
-  --text-5xl:120px;
+  --text-5xl: 120px;
 
   /* Font weights */
   --light: 300;
@@ -56,22 +59,18 @@
 
 body {
   font-family: "Inter", sans-serif;
-  background: var(--bg);
-  color: var(--text-primary);
-  margin: 0;
-}
-
-h1,h2,h3,h4,h5 {
-  font-family: "Poppins", sans-serif;
-  color: var(--text-primary);
-}
-
-body {
   background: radial-gradient(
     circle at top,
     var(--primary),
     var(--bg)
   );
+  color: var(--text-primary);
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Poppins", sans-serif;
+  color: var(--text-primary);
 }
 
 .container {
@@ -94,38 +93,48 @@ body {
   border-color: var(--secondary);
 }
 
-.btn-primary {
-  background: var(--secondary);
-  color: white;
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-weight: var(--semibold);
-  font-size: var(--text-sm);
-  border: none;
-  transition: 0.3s ease;
-}
+@layer components {
+  .btn-primary {
+    background: linear-gradient(135deg, #6366F1 0%, var(--secondary) 100%);
+    color: var(--ink-inverse);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: var(--semibold);
+    font-size: var(--text-sm);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
 
-.btn-primary:hover {
-  background: #2563EB;
-  box-shadow: 0 0 20px var(--glow);
-}
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--tertiary) 0%, var(--secondary) 100%);
+    box-shadow: 0 0 22px var(--glow-indigo);
+    transform: translateY(-1px);
+  }
 
-.btn-secondary {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 12px 24px;
-  border-radius: 10px;
-}
+  .btn-secondary {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    color: var(--ink-inverse);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: var(--medium);
+    font-size: var(--text-sm);
+    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
 
-.btn-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 16px var(--glow);
+    transform: translateY(-1px);
+  }
 }
 
 .glow {
   box-shadow: 0 0 25px var(--glow);
 }
+
 [class^="corner-"] {
   position: absolute;
   width: 14px;
@@ -135,45 +144,44 @@ body {
 
 /* Corner Positions & Specific Borders */
 .corner-t-l {
-  top: -1px; left: -1px;
-  border-top-color: #00f0ff;
-  border-left-color: #00f0ff;
-}
-
-.corner-t-r {
-  top: -1px; right: -1px;
+  top: -1px;
+  left: -1px;
   border-top-color: var(--accent);
-  border-right-color: var(--accent);
-}
-
-.corner-b-l {
-  bottom: -1px; left: -1px;
-  border-bottom-color: var(--accent);
   border-left-color: var(--accent);
 }
 
+.corner-t-r {
+  top: -1px;
+  right: -1px;
+  border-top-color: var(--primary);
+  border-right-color: var(--primary);
+}
+
+.corner-b-l {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-color: var(--tertiary);
+  border-left-color: var(--tertiary);
+}
+
 .corner-b-r {
-  bottom: -1px; right: -1px;
+  bottom: -1px;
+  right: -1px;
   border-bottom-color: var(--accent);
   border-right-color: var(--accent);
 }
 
-/* Glow Effect on Hover */
 /* Specialized Hexagon Floating Card */
 .hive-card-float {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(15px);
-    /* Clip-path for the hexagon/octagon cut corners */
-    clip-path: polygon(8% 0%, 92% 0%, 100% 15%, 100% 85%, 92% 100%, 8% 100%, 0% 85%, 0% 15%);
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(11, 16, 32, 0.72);
+  backdrop-filter: blur(15px);
+  clip-path: polygon(8% 0%, 92% 0%, 100% 15%, 100% 85%, 92% 100%, 8% 100%, 0% 85%, 0% 15%);
+  position: relative;
+  border: 1px solid var(--border);
 }
-
-/* Corner Brackets styling */
-
 
 /* Hover Effect */
 .hive-card-float:hover [class^="corner-"] {
-    box-shadow: 0 0 15px var(--accent);
-    transform: scale(1.1);
+  box-shadow: 0 0 15px var(--accent);
+  transform: scale(1.1);
 }

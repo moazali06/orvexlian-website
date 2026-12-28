@@ -2,21 +2,23 @@
 import { ref, onMounted } from 'vue'
 import Team from '../assets/img/TH-team.webp'
 import Mission from '../assets/img/Mission.webp'
-import Office from '../assets/img/Tech Hyves.webp'
+import Office from '../assets/img/orvexlian-building.webp'
 import { aboutserviceData } from '../data/servicesData'
 import API from '../services/api'
+import AOS from 'aos'
+import 'aos/dist/aos.css'
 
 // Component Imports
-import ContactForm from '../components/ContactForm.vue';
-import { Swiper, SwiperSlide } from 'swiper/vue';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+import ContactForm from '../components/ContactForm.vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Autoplay, Navigation, Pagination } from 'swiper/modules'
 
 // Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 
-const modules = [Autoplay, Navigation, Pagination];
+const modules = [Autoplay, Navigation, Pagination]
 
 // WHY SECTION
 const whyVisible = ref(false)
@@ -33,8 +35,27 @@ const stats = ref([
   { target: 10, suffix: '+', label: 'PROFESSIONAL', sub: 'GUIDES', value: 0 }
 ])
 
-// EXPERTS — now from API
+// EXPERTS — from API
 const experts = ref([])
+const fallbackExpertImg = Office
+
+// Helper to normalize relative/absolute media URLs safely
+const resolveMediaUrl = (url) => {
+  if (!url) return fallbackExpertImg
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
+    return url
+  }
+  const apiBase = API?.defaults?.baseURL || ''
+  const origin = apiBase.replace(/\/api\/?$/, '')
+  if (!origin) return url
+  return `${origin}${url.startsWith('/') ? '' : '/'}${url}`
+}
+
+const onExpertImgError = (e) => {
+  if (e?.target?.dataset?.fallbackApplied) return
+  e.target.dataset.fallbackApplied = '1'
+  e.target.src = fallbackExpertImg
+}
 
 // COUNTER
 const animateCounter = () => {
@@ -61,33 +82,38 @@ const getAnimationClass = (index) => {
 
 // OBSERVER + API
 onMounted(async () => {
-  // ✅ Fetch experts from API
+  window.scrollTo(0, 0)
+  AOS.init({ duration: 800, once: true })
+
   try {
     const res = await API.get('experts/')
-    experts.value = res.data
+    const list = Array.isArray(res.data) ? res.data : (res.data?.results || [])
+    experts.value = list.map((item) => ({
+      ...item,
+      image: resolveMediaUrl(item.image)
+    }))
   } catch (error) {
     console.error('Failed to load experts:', error)
+    experts.value = []
   }
 
-  // INTERSECTION OBSERVER
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      // WHY SECTION
-      if (entry.target === whyRef.value && entry.isIntersecting) {
-        whyVisible.value = true
-        animateCounter()
-      }
-      // SERVICES (PER CARD)
-      if (entry.isIntersecting && entry.target.classList.contains('service-card')) {
-        entry.target.classList.add('show')
-      }
-    })
-  }, { threshold: 0.25 })
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === whyRef.value && entry.isIntersecting) {
+          whyVisible.value = true
+          animateCounter()
+        }
+        if (entry.isIntersecting && entry.target.classList.contains('service-card')) {
+          entry.target.classList.add('show')
+        }
+      })
+    },
+    { threshold: 0.25 }
+  )
 
-  // observe WHY
   if (whyRef.value) observer.observe(whyRef.value)
 
-  // observe EACH service card
   serviceRefs.value.forEach((el) => {
     if (el) observer.observe(el)
   })
@@ -95,52 +121,45 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="bg-[var(--bg)] min-h-screen text-white font-sans overflow-x-hidden">
+  <div class="about-page bg-[var(--bg)] min-h-screen text-white font-sans overflow-x-hidden">
 
     <!-- HERO -->
-    <section class="min-h-[60vh] flex items-center justify-center pt-32 pb-16 relative overflow-hidden">
+    <section class="min-h-[55vh] flex items-center justify-center pt-28 pb-14 relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-[#8B5CF6] opacity-[0.14] blur-[110px] rounded-full z-0"></div>
+      <div class="absolute top-[20%] left-[5%] w-[300px] h-[300px] bg-[#22D3EE] opacity-[0.12] blur-[100px] rounded-full z-0"></div>
 
-      <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-[#22D3EE] opacity-[0.12] blur-[100px] rounded-full">
-      </div>
-      <div class="absolute top-[20%] left-[5%] w-[300px] h-[300px] bg-[#3B82F6] opacity-10 blur-[100px] rounded-full">
-      </div>
-
-      <div class="text-center relative z-10 container" data-aos="zoom-out">
-
-        <h1 class="hero-title text-white font-black mb-6 leading-tight uppercase tracking-tight">
-          ABout US
+      <div class="text-center relative z-10 container">
+        <h1 class="hero-title font-black mb-5 leading-tight uppercase tracking-tight">
+          About Us
         </h1>
 
-        <p class="text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
-          Tech Hyves is a software house based in Lahore, building scalable digital products through modern development, design, and marketing solutions.
+        <p class="text-gray-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+          ORVEXLIAN is a software house based in Lahore, building scalable digital products through modern development, design, and marketing solutions.
         </p>
-
       </div>
     </section>
 
+    <!-- WHY SECTION -->
     <section ref="whyRef" class="why-section">
-
-      <!-- HEADER -->
       <div class="why-header" :class="whyVisible ? 'show' : ''">
-        <h2 class="why-title">
-          Why Choose Us
-        </h2>
-
+        <h2 class="why-title">Why Choose Us</h2>
         <p class="why-desc">
           We've helped brands of all kinds and businesses of every size grow their online revenue.
         </p>
       </div>
 
-      <!-- IMAGE -->
       <div class="why-image-wrapper">
-        <img :src=Team class="team-img" :class="whyVisible ? 'show' : ''" />
+        <img :src="Team" alt="ORVEXLIAN Team" class="team-img" :class="whyVisible ? 'show' : ''" />
       </div>
 
-      <!-- STATS -->
       <div class="why-stats">
-        <div v-for="(stat, i) in stats" :key="i" class="stat-box hive-card-float"
-          :style="{ transitionDelay: (300 + i * 150) + 'ms' }" :class="whyVisible ? 'show' : ''">
-
+        <div
+          v-for="(stat, i) in stats"
+          :key="i"
+          class="stat-box hive-card-float"
+          :style="{ transitionDelay: (300 + i * 150) + 'ms' }"
+          :class="whyVisible ? 'show' : ''"
+        >
           <div class="corner-t-l"></div>
           <div class="corner-t-r"></div>
           <div class="corner-b-l"></div>
@@ -154,16 +173,13 @@ onMounted(async () => {
             {{ stat.label }} <br>
             <span>{{ stat.sub }}</span>
           </p>
-
         </div>
       </div>
-
     </section>
+
+    <!-- STORY SECTION -->
     <section class="story-section">
-
       <div class="story-container">
-
-        <!-- TEXT -->
         <div class="story-content">
           <h2 class="story-title">Know Our Story</h2>
 
@@ -181,96 +197,69 @@ onMounted(async () => {
             Whether it's startups or enterprise clients, we bring the same discipline, speed, and attention to detail.
           </p>
 
-          <button class="story-btn">Discover Now</button>
+          <button type="button" class="story-btn">Discover Now</button>
         </div>
 
-        <!-- IMAGE -->
         <div class="story-image">
-          <img :src="Office" alt="Team" />
+          <img :src="Office" alt="ORVEXLIAN Office" />
         </div>
-
       </div>
-
     </section>
+
+    <!-- SERVICES SECTION -->
     <section class="services-section">
-
       <div class="services-container">
-
-        <!-- HEADER -->
         <div class="services-header">
-          <h2 class="services-title">
-            Services We Offer
-          </h2>
-
+          <h2 class="services-title">Services We Offer</h2>
           <p class="services-desc">
             We design, build, and scale digital products with performance and user experience at the core.
           </p>
         </div>
 
-        <!-- SERVICES LOOP -->
         <div class="space-y-10">
-
-          <div v-for="(service, index) in aboutserviceData" :key="index" :ref="el => serviceRefs[index] = el"
-            class="service-card" :class="getAnimationClass(index)">
-
-            <!-- LEFT -->
+          <div
+            v-for="(service, index) in aboutserviceData"
+            :key="index"
+            :ref="el => serviceRefs[index] = el"
+            class="service-card"
+            :class="getAnimationClass(index)"
+          >
             <div class="service-left">
-
-              <h3 class="service-title">
-                {{ service.title }}
-              </h3>
-
-              <p class="service-text">
-                {{ service.desc }}
-              </p>
-
+              <h3 class="service-title">{{ service.title }}</h3>
+              <p class="service-text">{{ service.desc }}</p>
             </div>
 
-            <!-- DIVIDER -->
             <div class="service-divider"></div>
 
-            <!-- RIGHT -->
             <div class="service-right">
-
               <ul class="service-list">
-
-                <li v-for="(point, index) in service.points" :key="index" class="list-item">
+                <li v-for="(point, pIndex) in service.points" :key="pIndex" class="list-item">
                   <span class="dot"></span>
                   <div>
                     <p class="item-title">{{ point }}</p>
                   </div>
                 </li>
-
               </ul>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
     <!-- MISSION SECTION -->
     <section class="mission-section">
       <div class="mission-container">
-
-        <!-- LEFT CONTENT -->
         <div class="mission-content">
           <h2 class="mission-title">Our Mission</h2>
           <p class="mission-desc">
-            At Tech Hyves, our mission is to empower businesses by bridging the gap between complex challenges and
+            At ORVEXLIAN, our mission is to empower businesses by bridging the gap between complex challenges and
             elegant digital solutions. We strive to set new benchmarks in engineering excellence, ensuring every product
             we build is scalable, intuitive, and high-performing.
           </p>
-          <button class="btn-primary px-8 py-3 mt-4">Get Started</button>
+          <button type="button" class="btn-primary px-8 py-3 mt-4">Get Started</button>
         </div>
 
-        <!-- RIGHT VISUALS -->
         <div class="mission-visual">
-          <!-- Floating Stat Card -->
           <div class="mission-stat-card hive-card-float">
             <div class="corner-t-l"></div>
             <div class="corner-t-r"></div>
@@ -280,31 +269,39 @@ onMounted(async () => {
             <p class="stat-text uppercase tracking-widest">Client <br> Satisfaction</p>
           </div>
 
-          <!-- Abstract Image/Illustration -->
           <img :src="Mission" alt="Mission Illustration" class="mission-img" />
         </div>
-
       </div>
     </section>
+
+    <!-- EXPERTS SECTION -->
     <section class="experts-section">
       <div class="container mx-auto">
         <div class="text-center mb-16">
           <h2 class="experts-title">Meet Our Experts</h2>
-          <p class="experts-desc">The brilliant minds driving innovation at Tech Hyves.</p>
+          <p class="experts-desc">The brilliant minds driving innovation at ORVEXLIAN.</p>
         </div>
 
-        <!-- SWIPER SLIDER -->
-        <swiper :modules="modules" :slides-per-view="1" :space-between="30" :loop="true"
-          :pagination="{ clickable: true }" :autoplay="{
+        <swiper
+          v-if="experts.length"
+          :modules="modules"
+          :slides-per-view="1"
+          :space-between="30"
+          :loop="experts.length > 1"
+          :pagination="{ clickable: true }"
+          :autoplay="{
             delay: 2500,
             disableOnInteraction: false,
             pauseOnMouseEnter: true
-          }" :breakpoints="{
-        '640': { slidesPerView: 2 },
-        '1024': { slidesPerView: 3 },
-        '1280': { slidesPerView: 4 }
-      }" class="experts-swiper">
-          <swiper-slide v-for="(expert, i) in experts" :key="i">
+          }"
+          :breakpoints="{
+            '640': { slidesPerView: 2 },
+            '1024': { slidesPerView: 3 },
+            '1280': { slidesPerView: 4 }
+          }"
+          class="experts-swiper"
+        >
+          <swiper-slide v-for="(expert, i) in experts" :key="expert.id ?? i">
             <div class="expert-card hive-card-float">
               <div class="corner-t-l"></div>
               <div class="corner-t-r"></div>
@@ -312,12 +309,17 @@ onMounted(async () => {
               <div class="corner-b-r"></div>
 
               <div class="expert-img-container">
-                <img :src="expert.image" :alt="expert.name" class="expert-img" />
+                <img
+                  :src="expert.image || fallbackExpertImg"
+                  :alt="expert.name"
+                  class="expert-img"
+                  @error="onExpertImgError"
+                />
               </div>
 
               <div class="expert-info">
                 <h3 class="expert-name">{{ expert.name }}</h3>
-                <p class="expert-role">{{ expert.job_title }}</p> <!-- ✅ was expert.role -->
+                <p class="expert-role">{{ expert.job_title }}</p>
                 <div class="expert-socials">
                   <span class="social-dot"></span>
                   <span class="social-dot"></span>
@@ -329,31 +331,49 @@ onMounted(async () => {
         </swiper>
       </div>
     </section>
+
+    <!-- CONTACT -->
     <section id="contact">
-      <ContactForm heading="Ready to Start Your Project?" :isCareerPage="false" :image="yourProjectImageVariable" />
+      <ContactForm heading="Ready to Start Your Project?" :isCareerPage="false" :image="Office" />
     </section>
   </div>
 </template>
 
 <style scoped>
+.about-page {
+  --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-text-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-glow: 0 0 22px rgba(139, 92, 246, 0.45);
+}
+
 .hero-title {
   font-size: clamp(2.5rem, 8vw, 5.5rem);
-  background: linear-gradient(180deg, #FFFFFF 30%, #64748B 100%);
+  background: var(--brand-text-gradient);
   -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   -webkit-text-fill-color: transparent;
 }
 
-.btn-primary {
-  background: linear-gradient(90deg, #22D3EE, #3B82F6);
-  color: white;
+.btn-primary,
+.story-btn {
+  background: var(--brand-gradient);
+  color: #FFFFFF;
   border-radius: 10px;
   font-weight: 700;
-  box-shadow: 0 8px 15px rgba(34, 211, 238, 0.15);
+  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.25);
   cursor: pointer;
   border: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
-/* SECTION */
+.btn-primary:hover,
+.story-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--brand-glow);
+  filter: brightness(1.08);
+}
+
 .why-section {
   width: 100%;
   padding: var(--space-1) 0;
@@ -364,7 +384,6 @@ onMounted(async () => {
   overflow: hidden;
 }
 
-/* HEADER */
 .why-header {
   text-align: center;
   max-width: 600px;
@@ -391,7 +410,6 @@ onMounted(async () => {
   font-size: var(--text-md);
 }
 
-/* IMAGE */
 .why-image-wrapper {
   width: 100%;
   margin-bottom: -60px;
@@ -402,7 +420,6 @@ onMounted(async () => {
 .team-img {
   width: 100%;
   height: 100%;
-
   object-fit: contain;
   opacity: 0;
   transform: translateY(40px) scale(1.1);
@@ -415,7 +432,6 @@ onMounted(async () => {
   transform: translateY(0) scale(1.05);
 }
 
-/* STATS GRID */
 .why-stats {
   width: 100%;
   max-width: 1000px;
@@ -425,7 +441,6 @@ onMounted(async () => {
   margin-top: -40px;
 }
 
-/* STAT BOX */
 .stat-box {
   padding: var(--space-5);
   display: flex;
@@ -434,6 +449,8 @@ onMounted(async () => {
   opacity: 0;
   transform: translateY(40px);
   transition: 0.6s ease;
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 16px;
 }
 
 .stat-box.show {
@@ -441,11 +458,10 @@ onMounted(async () => {
   transform: translateY(0);
 }
 
-/* TEXT */
 .stat-number {
   font-size: var(--text-2xl);
   font-weight: var(--bold);
-  color: var(--accent);
+  color: #22D3EE;
 }
 
 .stat-text {
@@ -472,13 +488,12 @@ onMounted(async () => {
   gap: 60px;
   align-items: center;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.22);
   border-radius: 24px;
   padding: 50px;
   backdrop-filter: blur(10px);
 }
 
-/* TEXT SIDE */
 .story-content {
   flex: 1;
 }
@@ -497,19 +512,11 @@ onMounted(async () => {
   font-size: 15px;
 }
 
-/* BUTTON */
 .story-btn {
   margin-top: 20px;
   padding: 12px 24px;
-  background: linear-gradient(90deg, #22D3EE, #3B82F6);
-  border: none;
-  color: white;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
 }
 
-/* IMAGE */
 .story-image {
   flex: 1;
 }
@@ -518,7 +525,7 @@ onMounted(async () => {
   width: 100%;
   border-radius: 20px;
   object-fit: cover;
-  box-shadow: 0 0 40px rgba(34, 211, 238, 0.1);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.16);
 }
 
 .services-section {
@@ -527,7 +534,6 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
 }
-
 
 .services-container {
   max-width: 1100px;
@@ -552,23 +558,18 @@ onMounted(async () => {
   margin-inline: auto;
 }
 
-/* CARD */
 .service-card {
   display: flex;
   gap: 40px;
   align-items: stretch;
-  /* 🔥 FIX */
-
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 28px;
   padding: 40px;
   margin-bottom: 25px;
-
   opacity: 0;
   transform: translateY(60px);
   transition: all 0.7s ease;
-
 }
 
 .service-card.show {
@@ -577,30 +578,16 @@ onMounted(async () => {
 }
 
 .service-card:hover {
-  border-color: var(--accent);
+  border-color: #8B5CF6;
   transform: translateY(-4px);
+  box-shadow: var(--brand-glow);
 }
 
-/* LEFT */
-.from-left {
-  transform: translateX(-80px);
-}
-
-.from-right {
-  transform: translateX(80px);
-}
-
-.from-top {
-  transform: translateY(-80px);
-}
-
-.from-bottom {
-  transform: translateY(80px);
-}
-
-.scale-up {
-  transform: scale(0.85);
-}
+.from-left { transform: translateX(-80px); }
+.from-right { transform: translateX(80px); }
+.from-top { transform: translateY(-80px); }
+.from-bottom { transform: translateY(80px); }
+.scale-up { transform: scale(0.85); }
 
 .service-title {
   font-size: 26px;
@@ -614,25 +601,20 @@ onMounted(async () => {
   line-height: 1.6;
 }
 
-
-/* RIGHT */
 .service-list {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.service-left {
-  flex: 1;
-}
-
+.service-left,
 .service-right {
   flex: 1;
 }
 
 .service-divider {
   width: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(139, 92, 246, 0.25);
   align-self: stretch;
 }
 
@@ -645,10 +627,10 @@ onMounted(async () => {
 .dot {
   width: 8px;
   height: 8px;
-  background: var(--accent);
+  background: var(--brand-gradient);
   border-radius: 50%;
   margin-top: 6px;
-  box-shadow: 0 0 10px var(--accent);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
 }
 
 .item-title {
@@ -657,13 +639,6 @@ onMounted(async () => {
   font-weight: 600;
 }
 
-.item-desc {
-  color: #9ca3af;
-  font-size: 13px;
-  margin-top: 2px;
-}
-
-/* MISSION SECTION */
 .mission-section {
   width: 100%;
   padding: 60px 20px;
@@ -678,9 +653,8 @@ onMounted(async () => {
   gap: 40px;
   align-items: center;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.24);
   border-radius: 40px;
-  /* Matching the rounded look in your image */
   padding: 60px;
   position: relative;
   overflow: visible;
@@ -707,7 +681,6 @@ onMounted(async () => {
   max-width: 450px;
 }
 
-/* VISUAL SIDE */
 .mission-visual {
   flex: 0.8;
   position: relative;
@@ -719,7 +692,7 @@ onMounted(async () => {
 .mission-img {
   width: 100%;
   max-width: 350px;
-  filter: drop-shadow(0 0 30px rgba(34, 211, 238, 0.2));
+  filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.25));
   transform: rotate(-5deg);
   transition: transform 0.5s ease;
 }
@@ -728,17 +701,16 @@ onMounted(async () => {
   transform: rotate(0deg) scale(1.05);
 }
 
-/* FLOATING STAT CARD */
 .mission-stat-card {
   position: absolute;
   left: -20px;
   bottom: 20px;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.85);
   padding: 20px 30px;
   border-radius: 16px;
   z-index: 10;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.35);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
@@ -749,7 +721,6 @@ onMounted(async () => {
 
 .experts-swiper {
   padding: 40px 10px 60px 10px !important;
-  /* Space for shadows and pagination */
 }
 
 .experts-title {
@@ -765,33 +736,10 @@ onMounted(async () => {
   margin: 0 auto;
 }
 
-/* SLIDER WRAPPER */
-.experts-slider-wrapper {
-  overflow-x: auto;
-  padding: 40px 10px;
-  scrollbar-width: none;
-  /* Hide scrollbar for Firefox */
-}
-
-.experts-slider-wrapper::-webkit-scrollbar {
-  display: none;
-  /* Hide scrollbar for Chrome/Safari */
-}
-
-.experts-grid {
-  display: flex;
-  gap: 30px;
-  width: max-content;
-  /* Allows horizontal scrolling */
-  margin: 0 auto;
-}
-
-/* EXPERT CARD (Enhanced) */
 .expert-card {
   width: 100%;
-  /* Swiper controls the width now */
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 24px;
   padding: 40px 20px;
   text-align: center;
@@ -800,11 +748,10 @@ onMounted(async () => {
   position: relative;
 }
 
-/* Hover Animation */
 .expert-card:hover {
-  border-color: #22D3EE;
+  border-color: #8B5CF6;
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(34, 211, 238, 0.1);
+  box-shadow: var(--brand-glow);
 }
 
 .expert-img-container {
@@ -813,7 +760,7 @@ onMounted(async () => {
   margin: 0 auto 25px;
   border-radius: 50%;
   padding: 4px;
-  background: linear-gradient(135deg, #22D3EE, #3B82F6);
+  background: var(--brand-gradient);
   position: relative;
 }
 
@@ -825,7 +772,6 @@ onMounted(async () => {
   border: 4px solid #0f172a;
 }
 
-/* TEXT STYLING */
 .expert-name {
   color: white;
   font-size: 20px;
@@ -834,7 +780,7 @@ onMounted(async () => {
 }
 
 .expert-role {
-  color: var(--accent);
+  color: #22D3EE;
   font-size: 14px;
   font-weight: 500;
   text-transform: uppercase;
@@ -848,140 +794,58 @@ onMounted(async () => {
   margin-top: 15px;
 }
 
-/* Neon dot animation */
 .social-dot {
   width: 8px;
   height: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   transition: 0.3s ease;
 }
 
 .expert-card:hover .social-dot {
-  background: #22D3EE;
-  box-shadow: 0 0 10px #22D3EE;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
 }
 
-/* Ensures pagination dots are visible above your dark background */
 :deep(.swiper-pagination) {
   bottom: 0px !important;
 }
 
 :deep(.swiper-pagination-bullet) {
-  background: #3B82F6;
-  /* Tech Hyves Blue */
-  opacity: 0.5;
+  background: #8B5CF6;
+  opacity: 0.45;
 }
 
 :deep(.swiper-pagination-bullet-active) {
-  background: #22D3EE !important;
-  /* Tech Hyves Cyan */
+  background: var(--brand-gradient) !important;
   opacity: 1;
   width: 24px;
   border-radius: 5px;
 }
 
 @media (max-width: 1024px) {
-  .why-section {
-    margin-right: 10px;
-  }
-
-  .why-stats {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: -20px;
-  }
-
-  .service-card {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .service-divider {
-    display: none;
-  }
-
-  .mission-container {
-    flex-direction: column;
-    text-align: center;
-    padding: 40px 25px;
-  }
-
-  .mission-desc {
-    margin-inline: auto;
-  }
-
-  .mission-stat-card {
-    position: relative;
-    left: 0;
-    bottom: 0;
-    margin-top: -40px;
-    display: inline-block;
-  }
+  .why-section { margin-right: 10px; }
+  .why-stats { grid-template-columns: repeat(2, 1fr); margin-top: -20px; }
+  .service-card { flex-direction: column; text-align: center; }
+  .service-divider { display: none; }
+  .mission-container { flex-direction: column; text-align: center; padding: 40px 25px; }
+  .mission-desc { margin-inline: auto; }
+  .mission-stat-card { position: relative; left: 0; bottom: 0; margin-top: -40px; display: inline-block; }
 }
 
 @media (max-width: 768px) {
-  .why-stats {
-    grid-template-columns: 1fr;
-    margin-top: 0;
-    padding: 30px;
-  }
-
-  .why-title {
-    font-size: 1.8rem;
-  }
-
-  .stat-box {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .story-container {
-    flex-direction: column;
-    padding: 25px;
-    gap: 30px;
-  }
-
-  .story-title {
-    font-size: 26px;
-    text-align: center;
-  }
-
-  .story-text {
-    text-align: center;
-  }
-
-  .story-btn {
-    display: block;
-    margin: 20px auto 0;
-  }
-
-  .services-title {
-    font-size: 28px;
-  }
-
-  .service-card {
-    padding: 25px;
-  }
-
-  .mission-title {
-    font-size: 32px;
-  }
-
-  .mission-container {
-    border-radius: 24px;
-  }
-
-  .experts-grid {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .experts-title {
-    font-size: 30px;
-  }
-
-  .expert-card {
-    width: 250px;
-  }
+  .why-stats { grid-template-columns: 1fr; margin-top: 0; padding: 30px; }
+  .why-title { font-size: 1.8rem; }
+  .stat-box { justify-content: center; text-align: center; }
+  .story-container { flex-direction: column; padding: 25px; gap: 30px; }
+  .story-title { font-size: 26px; text-align: center; }
+  .story-text { text-align: center; }
+  .story-btn { display: block; margin: 20px auto 0; }
+  .services-title { font-size: 28px; }
+  .service-card { padding: 25px; }
+  .mission-title { font-size: 32px; }
+  .mission-container { border-radius: 24px; }
+  .experts-title { font-size: 30px; }
+  .expert-card { width: 250px; }
 }
 </style>

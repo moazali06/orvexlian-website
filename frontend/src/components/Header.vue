@@ -1,8 +1,8 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
-// import logoImg from '../assets/img/TechHyves-Logo.webp'
-import logoImg from '../assets/img/logo.png'
+// import logoImg from '../assets/img/ORVEXLIAN-Logo.webp'
+import logoImg from '../assets/img/Logo-white.webp'
 
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
@@ -40,24 +40,21 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 <template>
 <header
   :class="[
-    'fixed inset-x-0 top-0 z-[100] transition-all duration-300',
+    'header-root fixed inset-x-0 top-0 z-[100] transition-all duration-300',
     isScrolled
-      ? 'bg-[#050505]/80 backdrop-blur-xl border-b border-white/5 shadow-xl'
+      ? 'bg-[#0B1020]/85 backdrop-blur-xl border-b border-white/5 shadow-xl'
       : 'bg-transparent'
   ]"
 >
-
   <!-- DESKTOP HEADER -->
   <div class="max-w-7xl mx-auto hidden md:flex items-center justify-between px-6 py-4">
-
     <!-- LOGO -->
     <RouterLink to="/" class="flex items-center gap-3">
-      <img :src="logoImg" class="h-9 w-auto" />
+      <img :src="logoImg" alt="ORVEXLIAN Logo" class="h-9 w-auto" />
     </RouterLink>
 
     <!-- NAV -->
     <nav class="flex items-center gap-8 text-sm text-gray-300">
-
       <div
         v-for="link in navLinks"
         :key="link.name"
@@ -65,10 +62,9 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
         @mouseenter="activeDropdown = link.name"
         @mouseleave="activeDropdown = null"
       >
-
         <RouterLink
           :to="link.href"
-          class="hover:text-cyan-300 transition flex items-center gap-1"
+          class="nav-link transition flex items-center gap-1"
         >
           {{ link.name }}
           <span v-if="link.isDropdown" class="text-[10px]">▾</span>
@@ -78,100 +74,115 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
         <transition name="fade">
           <div
             v-if="link.isDropdown && activeDropdown === link.name"
-            class="absolute top-full left-0 mt-3 w-64 rounded-2xl border border-white/10 bg-[#0a0a0a]/95 backdrop-blur-xl shadow-2xl p-3"
+            class="absolute top-full left-0 mt-3 w-64 rounded-2xl border border-[#8B5CF6]/30 bg-[#0B1020]/95 backdrop-blur-xl shadow-2xl p-3"
           >
             <RouterLink
               v-for="sub in link.subServices"
               :key="sub.name"
               :to="sub.href"
-              class="block px-4 py-3 rounded-xl text-sm text-gray-400 hover:text-white hover:bg-white/5 transition"
+              class="dropdown-item block px-4 py-3 rounded-xl text-sm text-gray-400 transition"
             >
               {{ sub.name }}
             </RouterLink>
           </div>
         </transition>
-
       </div>
     </nav>
 
     <!-- CTA -->
-
     <RouterLink
-  to="/#contact"
-  class="bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-2 rounded-full text-sm font-semibold text-white hover:scale-105 transition"
->
-  Get a Quote
-</RouterLink>
-   
-
+      to="/#contact"
+      class="btn-primary rounded-full px-6 py-2 text-sm font-semibold hover:scale-105 transition"
+    >
+      Get a Quote
+    </RouterLink>
   </div>
 
   <!-- MOBILE HEADER -->
- <div class="mobile-header md:hidden">
-
+  <div class="mobile-header md:hidden">
     <!-- LEFT: MENU -->
-    <button class="icon-btn" @click="isMobileMenuOpen = !isMobileMenuOpen">
+    <button type="button" class="icon-btn" @click="isMobileMenuOpen = !isMobileMenuOpen">
       ☰
     </button>
 
     <!-- CENTER: LOGO -->
     <RouterLink to="/" class="mobile-logo">
-      <img :src="logoImg" />
+      <img :src="logoImg" alt="ORVEXLIAN Logo" />
     </RouterLink>
 
     <!-- RIGHT: CTA -->
     <RouterLink
-  to="/#contact"
-  class="mobile-cta"
-  
->
-  Get a Quote
-</RouterLink>
-
+      to="/#contact"
+      class="mobile-cta"
+    >
+      Get a Quote
+    </RouterLink>
   </div>
 
   <!-- MOBILE MENU DROPDOWN -->
   <div
     v-if="isMobileMenuOpen"
-    class="md:hidden bg-[#050505]/95 backdrop-blur-xl border-t border-white/10 px-6 py-4"
+    class="md:hidden bg-[#0B1020]/95 backdrop-blur-xl border-t border-white/10 px-6 py-4"
   >
-
     <div class="flex flex-col gap-4 text-gray-300">
-
       <div v-for="link in navLinks" :key="link.name">
-
         <RouterLink
           :to="link.href"
-          class="block py-2 hover:text-cyan-300"
+          class="nav-link block py-2"
+          @click="isMobileMenuOpen = false"
         >
           {{ link.name }}
         </RouterLink>
 
-        <div v-if="link.isDropdown" class="pl-4 border-l border-white/10 mt-2">
+        <div v-if="link.isDropdown" class="pl-4 border-l border-[#8B5CF6]/30 mt-2">
           <RouterLink
             v-for="sub in link.subServices"
             :key="sub.name"
             :to="sub.href"
-            class="block py-2 text-sm text-gray-400 hover:text-white"
+            class="dropdown-item block py-2 text-sm text-gray-400"
+            @click="isMobileMenuOpen = false"
           >
             {{ sub.name }}
           </RouterLink>
         </div>
-
       </div>
-
     </div>
-
   </div>
-
 </header>
 </template>
 
 <style scoped>
+.header-root {
+  --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-glow: 0 0 22px rgba(139, 92, 246, 0.45);
+}
+
 .text-gradient {
-  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  background: var(--brand-gradient);
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
+}
+
+.nav-link:hover {
+  color: #22D3EE;
+}
+
+.dropdown-item:hover {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(139, 92, 246, 0.22));
+}
+
+.btn-primary {
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--brand-glow);
+  filter: brightness(1.08);
 }
 
 /* MOBILE HEADER GRID */
@@ -188,27 +199,33 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
   padding: 0 16px;
 
-  background: rgba(5, 5, 5, 0.85);
+  background: rgba(11, 16, 32, 0.88);
   backdrop-filter: blur(14px);
 
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.18);
   z-index: 999;
 }
 
 .icon-btn {
   justify-self: start;
-  color: white;
+  color: #FFFFFF;
   font-size: 22px;
 
   width: 38px;
   height: 38px;
 
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(139, 92, 246, 0.28);
   border-radius: 10px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:hover {
+  border-color: #22D3EE;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
 }
 
 .mobile-logo {
@@ -228,9 +245,16 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
   font-size: 12px;
   font-weight: 700;
 
-  background: linear-gradient(90deg, #22d3ee, #3b82f6);
-  color: #ffffff;
-  border: none;
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.mobile-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--brand-glow);
+  filter: brightness(1.08);
 }
 
 @media (min-width: 768px) {

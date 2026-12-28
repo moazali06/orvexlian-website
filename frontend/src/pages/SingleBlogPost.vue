@@ -24,7 +24,6 @@ const fetchBlog = async () => {
 
     // fetch related after blog loads
     fetchRelatedBlogs(res.data.category, res.data.slug)
-
   } catch (error) {
     console.error('API Error:', error)
   }
@@ -52,7 +51,6 @@ const fetchRelatedBlogs = async (categoryId, currentSlug) => {
           new Date(b.created_at) - new Date(a.created_at)
       )
       .slice(0, 5)
-
   } catch (error) {
     console.error('Related API Error:', error)
   }
@@ -115,8 +113,9 @@ const toc = computed(() => {
   })
 })
 </script>
+
 <template>
-  <div class="bg-[#050505] text-white min-h-screen font-sans">
+  <div class="single-blog-page bg-[#050505] text-white min-h-screen font-sans">
 
     <!-- NOT FOUND -->
     <div v-if="!blog" class="text-center py-40 text-gray-500">
@@ -127,15 +126,15 @@ const toc = computed(() => {
 
       <!-- HERO -->
       <section class="relative h-[55vh] md:h-[85vh]">
-        <img :src="blog.featured_image" class="w-full h-full object-cover brightness-50" />
+        <img :src="blog.featured_image" :alt="blog.title" class="w-full h-full object-cover brightness-50" />
 
         <div class="absolute bottom-[-60px] left-1/2 -translate-x-1/2 w-full px-4 flex justify-center">
-          <div class="bg-gradient-to-r from-cyan-500 to-blue-600 p-6 md:p-10 rounded-3xl text-center max-w-3xl w-full">
-            <h1 class="text-xl md:text-4xl font-bold leading-snug">
+          <div class="hero-banner p-6 md:p-10 rounded-3xl text-center max-w-3xl w-full">
+            <h1 class="text-xl md:text-4xl font-bold leading-snug text-white">
               {{ blog.title }}
             </h1>
 
-            <p class="text-xs md:text-sm mt-3 text-white/80">
+            <p class="text-xs md:text-sm mt-3 text-white/85">
               {{ blog.date }} • {{ blog.author }}
             </p>
           </div>
@@ -149,9 +148,9 @@ const toc = computed(() => {
 
           <!-- TOC -->
           <aside class="lg:col-span-2">
-            <div class="bg-[#0a0a0a] p-4 rounded-2xl border border-white/10 sticky top-28">
+            <div class="panel-card p-4 rounded-2xl sticky top-28">
 
-              <h4 class="text-xs uppercase text-cyan-400 mb-4">
+              <h4 class="toc-heading text-xs uppercase mb-4 font-bold tracking-wider">
                 Content
               </h4>
 
@@ -161,7 +160,7 @@ const toc = computed(() => {
                   v-for="item in toc"
                   :key="item.id"
                   @click="scrollTo(item.id)"
-                  class="cursor-pointer hover:text-white transition"
+                  class="toc-item cursor-pointer transition"
                   :class="{
                     'font-bold text-white': item.level === 'H1',
                     'pl-2': item.level === 'H2',
@@ -180,12 +179,12 @@ const toc = computed(() => {
           <article class="lg:col-span-7 space-y-10">
 
             <div
-              class="bg-[#0a0a0a] p-5 md:p-8 rounded-2xl border border-white/10 prose prose-invert max-w-none"
-              v-html="blog.body"
+              class="panel-card p-5 md:p-8 rounded-2xl prose prose-invert max-w-none"
+              v-html="processedBody"
             ></div>
 
             <!-- FAQ -->
-            <div class="bg-[#0a0a0a] p-5 md:p-8 rounded-2xl border border-white/10">
+            <div class="panel-card p-5 md:p-8 rounded-2xl">
 
               <h3 class="text-xl md:text-2xl font-bold mb-6">
                 Frequently Asked Questions
@@ -196,20 +195,21 @@ const toc = computed(() => {
                 <div
                   v-for="(faq, i) in blog.faqs"
                   :key="i"
-                  class="border border-white/10 rounded-xl overflow-hidden"
+                  class="faq-item rounded-xl overflow-hidden"
                 >
 
                   <button
+                    type="button"
                     @click="toggleFaq(i)"
-                    class="w-full flex justify-between items-center p-4 text-left hover:bg-white/5"
+                    class="faq-trigger w-full flex justify-between items-center p-4 text-left transition"
                   >
-                    <span>{{ faq.question }}</span>
-                    <span class="text-cyan-400 text-xl">
+                    <span class="pr-4">{{ faq.question }}</span>
+                    <span class="faq-icon text-xl font-bold shrink-0">
                       {{ activeFaq === i ? '-' : '+' }}
                     </span>
                   </button>
 
-                  <div v-show="activeFaq === i" class="p-4 text-gray-400 border-t border-white/10">
+                  <div v-show="activeFaq === i" class="p-4 text-gray-400 border-t border-[#8B5CF6]/20">
                     {{ faq.answer }}
                   </div>
 
@@ -227,46 +227,47 @@ const toc = computed(() => {
 
           <!-- RELATED -->
           <aside class="lg:col-span-3">
-  <div class="bg-[#0a0a0a] p-4 rounded-2xl border border-white/10">
+            <div class="panel-card p-4 rounded-2xl">
 
-    <h4 class="text-xs uppercase text-gray-400 mb-4">
-      Related Posts
-    </h4>
+              <h4 class="toc-heading text-xs uppercase mb-4 font-bold tracking-wider">
+                Related Posts
+              </h4>
 
-    <div v-if="relatedBlogs.length" class="space-y-4">
+              <div v-if="relatedBlogs.length" class="space-y-4">
 
-      <router-link
-        v-for="item in relatedBlogs"
-        :key="item.id"
-        :to="`/singleblog/${item.slug}`"
-        class="flex gap-3 items-center group"
-      >
+                <router-link
+                  v-for="item in relatedBlogs"
+                  :key="item.id"
+                  :to="`/singleblog/${item.slug}`"
+                  class="related-item flex gap-3 items-center group"
+                >
 
-        <img
-          :src="item.featured_image"
-          class="w-14 h-14 rounded-lg object-cover"
-        />
+                  <img
+                    :src="item.featured_image"
+                    :alt="item.title"
+                    class="w-14 h-14 rounded-lg object-cover shrink-0 border border-[#8B5CF6]/25"
+                  />
 
-        <div>
-          <h5 class="text-sm text-white group-hover:text-cyan-400">
-            {{ item.title }}
-          </h5>
+                  <div>
+                    <h5 class="related-title text-sm text-white transition">
+                      {{ item.title }}
+                    </h5>
 
-          <p class="text-xs text-gray-500 line-clamp-2">
-            {{ item.meta_description }}
-          </p>
-        </div>
+                    <p class="text-xs text-gray-500 line-clamp-2">
+                      {{ item.meta_description }}
+                    </p>
+                  </div>
 
-      </router-link>
+                </router-link>
 
-    </div>
+              </div>
 
-    <p v-else class="text-gray-500 text-sm">
-      No related posts found
-    </p>
+              <p v-else class="text-gray-500 text-sm">
+                No related posts found
+              </p>
 
-  </div>
-</aside>
+            </div>
+          </aside>
 
         </div>
 
@@ -276,3 +277,54 @@ const toc = computed(() => {
 
   </div>
 </template>
+
+<style scoped>
+.single-blog-page {
+  --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-text-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-glow: 0 0 24px rgba(139, 92, 246, 0.45);
+}
+
+.hero-banner {
+  background: var(--brand-gradient);
+  box-shadow: var(--brand-glow);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+}
+
+.panel-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(139, 92, 246, 0.24);
+}
+
+.toc-heading {
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.toc-item:hover {
+  color: #22D3EE;
+}
+
+.faq-item {
+  border: 1px solid rgba(139, 92, 246, 0.24);
+}
+
+.faq-trigger:hover {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.18));
+}
+
+.faq-icon {
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.related-item:hover .related-title {
+  color: #22D3EE;
+}
+</style>

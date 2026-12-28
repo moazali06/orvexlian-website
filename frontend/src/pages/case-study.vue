@@ -27,8 +27,7 @@ const fetchCaseStudies = async () => {
 }
 
 // -------------------------
-// FORMAT DATA (IMPORTANT)
-// match your OLD structure
+// FORMAT DATA
 // -------------------------
 const projects = computed(() =>
   caseStudies.value.map(item => ({
@@ -64,22 +63,22 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="bg-[var(--bg)] min-h-screen text-white font-sans overflow-x-hidden">
-    
+  <div class="case-studies-page bg-[var(--bg)] min-h-screen text-white font-sans overflow-x-hidden">
+
     <section class="min-h-[80vh] flex items-center justify-center pt-32 pb-16 relative overflow-hidden">
-      
-      <div class="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[var(--accent)] opacity-[0.15] blur-[120px] rounded-full z-0"></div>
-      
-      <div class="absolute top-[20%] right-[10%] w-[300px] h-[300px] bg-[var(--secondary)] opacity-10 blur-[100px] rounded-full z-0"></div>
+
+      <div class="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[#8B5CF6] opacity-[0.16] blur-[120px] rounded-full z-0"></div>
+
+      <div class="absolute top-[20%] right-[10%] w-[300px] h-[300px] bg-[#22D3EE] opacity-[0.12] blur-[100px] rounded-full z-0"></div>
 
       <div class="container relative z-10 text-center" data-aos="zoom-out">
-        <h1 class="hero-title text-white font-black mb-8 leading-tight">
+        <h1 class="hero-title font-black mb-8 leading-tight">
           Case Studies
         </h1>
         <p class="text-[var(--text-secondary)] max-w-2xl mx-auto mb-10 text-lg md:text-xl font-light">
           Real projects. Real impact. See how TechHyves delivers scalable digital solutions across various industries.
         </p>
-        <button class="btn-primary px-12 py-4 uppercase tracking-widest hover:scale-105 transition-all">
+        <button type="button" class="btn-primary px-12 py-4 uppercase tracking-widest hover:scale-105 transition-all">
           Explore Projects
         </button>
       </div>
@@ -97,13 +96,13 @@ onMounted(() => {
 
             <div class="case-img relative overflow-hidden">
               <img :src="project.img" :alt="project.title" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span class="text-[var(--accent)] font-bold tracking-widest uppercase text-xs">View Full Story</span>
+              <div class="absolute inset-0 bg-[#0B1020]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="story-badge font-bold tracking-widest uppercase text-xs px-4 py-2 rounded-full">View Full Story</span>
               </div>
             </div>
 
             <div class="case-content p-8">
-              <h3 class="text-xl md:text-2xl font-bold mb-3 group-hover:text-[var(--accent)] transition-colors">{{ project.title }}</h3>
+              <h3 class="text-xl md:text-2xl font-bold mb-3 group-hover:text-[#22D3EE] transition-colors">{{ project.title }}</h3>
               <p class="text-[var(--text-secondary)] text-sm md:text-base mb-6 leading-relaxed line-clamp-2">
                 {{ project.desc }}
               </p>
@@ -114,7 +113,7 @@ onMounted(() => {
                 </span>
               </div>
 
-              <button class="view-btn-custom group/btn">
+              <button type="button" class="view-btn-custom group/btn">
                 <span>View Case Study</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -131,11 +130,19 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.case-studies-page {
+  --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-text-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-glow: 0 0 22px rgba(139, 92, 246, 0.45);
+}
+
 /* Typography */
 .hero-title {
   font-size: clamp(3rem, 10vw, 7.5rem);
-  background: linear-gradient(180deg, #FFFFFF 30%, #64748B 100%);
+  background: var(--brand-text-gradient);
   -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   -webkit-text-fill-color: transparent;
 }
 
@@ -158,8 +165,8 @@ onMounted(() => {
 
 .case-card:hover {
   transform: translateY(-12px);
-  border-color: var(--accent);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(34, 211, 238, 0.1);
+  border-color: #8B5CF6;
+  box-shadow: 0 20px 40px rgba(2, 6, 23, 0.45), var(--brand-glow);
 }
 
 .case-img {
@@ -167,37 +174,59 @@ onMounted(() => {
   border-bottom: 1px solid var(--border);
 }
 
+.story-badge {
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  box-shadow: var(--brand-glow);
+}
+
 /* Badges & Buttons */
 .tag-badge {
   font-size: 10px;
   padding: 6px 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.35);
   border-radius: 99px;
-  color: var(--text-secondary);
+  color: #E9D5FF;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .view-btn-custom {
-  display: flex;
-  items-center: center;
+  display: inline-flex;
+  align-items: center;
   gap: 0.75rem;
-  color: var(--accent);
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
   font-weight: 700;
   font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
+
+.case-card:hover .view-btn-custom {
+  filter: brightness(1.15);
+}
+
 .btn-primary {
-  background: linear-gradient(90deg, #22d3ee, #3b82f6);
-  color: white;
+  background: var(--brand-gradient);
+  color: #FFFFFF;
   border: none;
   padding: 12px 24px;
   border-radius: 10px;
   font-weight: var(--semibold);
   cursor: pointer;
-  transition: 0.3s ease;
+  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--brand-glow);
+  filter: brightness(1.08);
 }
 
 /* Responsive Fixes */
@@ -205,7 +234,7 @@ onMounted(() => {
   .case-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .case-img {
     height: 220px;
   }

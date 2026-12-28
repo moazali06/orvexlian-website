@@ -36,11 +36,6 @@ const caseStudies = ref([]);
 
 const fetchCaseStudies = async () => {
   try {
-    /** 
-     * 🔥 UPDATED: Added query parameter '?view=home' 
-     * This matches the logic in your Django ViewSet to only return
-     * objects where visibility is set to 'home'.
-     */
     const res = await API.get('case-studies/?visibility=home');
     caseStudies.value = res.data;
   } catch (error) {
@@ -48,7 +43,6 @@ const fetchCaseStudies = async () => {
   }
 };
 
-// Map API data to your UI structure
 const projects = computed(() =>
   caseStudies.value.map(item => ({
     title: item.title,
@@ -59,13 +53,12 @@ const projects = computed(() =>
   }))
 );
 
-// Still using slice just in case your backend returns more than 3
 const displayedProjects = computed(() =>
   projects.value.slice(0, 3)
 );
 
 // -------------------------
-// STATE: TECH STACK & UI (Keeping your existing logic)
+// STATE: TECH STACK & UI
 // -------------------------
 const techKeys = Object.keys(techStackData);
 const activeTech = ref(techKeys[0]);
@@ -90,7 +83,7 @@ const stats = ref([
 ]);
 
 // -------------------------
-// ANIMATIONS (Keeping your existing code)
+// ANIMATIONS
 // -------------------------
 const animateExperience = () => {
   let start = 0;
@@ -164,460 +157,413 @@ onMounted(() => {
   if (whyRef.value) whyObserver.observe(whyRef.value);
 });
 </script>
+
 <template>
-<!-- Hero Section -->
-    <section class="hero-section">
-        <!-- Heading -->
-        <h1 class="hero-title animate-text">
-        Strategy. Design.
-        </h1>
-        <!-- Laptop Image -->
-       <div class="hero-image animate-laptop">
-            <img :src="heroImg" alt="Laptop" />
-        <div class="hero-glow"></div>
-        </div>
-        <!-- Floating Cards -->
-        <div class="hero-cards animate-cards">
-            <div class="hive-card-float w-72 h-32 flex items-center p-6 relative ">
-                    <div class="corner-t-l"></div>
-                    <div class="corner-t-r"></div>
-                    <div class="corner-b-l"></div>
-                    <div class="corner-b-r"></div>
-                    <p class="font-size: var(--text-xs);">
-                Igniting Digital Experiences through Strategy
-                </p>
-            </div>
-            <div class="hive-card-float w-72 h-32 flex items-center p-6 relative ">
-                    <div class="corner-t-l"></div>
-                    <div class="corner-t-r"></div>
-                    <div class="corner-b-l"></div>
-                    <div class="corner-b-r"></div>
-                    <span class="experience-number">{{ experienceCount }}+</span>
-            <p>
-            Years Of<br>
-            <span class="muted">Experience</span>
-            </p>
-            </div>
-        </div>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1 class="hero-title animate-text">
+      Strategy. Design.
+    </h1>
+
+    <div class="hero-image animate-laptop">
+      <img :src="heroImg" alt="Laptop" />
+      <div class="hero-glow"></div>
+    </div>
+
+    <div class="hero-cards animate-cards">
+      <div class="hive-card-float w-72 h-32 flex items-center p-6 relative">
+        <div class="corner-t-l"></div>
+        <div class="corner-t-r"></div>
+        <div class="corner-b-l"></div>
+        <div class="corner-b-r"></div>
+        <p class="text-xs">
+          Igniting Digital Experiences through Strategy
+        </p>
+      </div>
+
+      <div class="hive-card-float w-72 h-32 flex items-center p-6 relative">
+        <div class="corner-t-l"></div>
+        <div class="corner-t-r"></div>
+        <div class="corner-b-l"></div>
+        <div class="corner-b-r"></div>
+        <span class="experience-number">{{ experienceCount }}+</span>
+        <p>
+          Years Of<br>
+          <span class="muted">Experience</span>
+        </p>
+      </div>
+    </div>
   </section>
+
+  <!-- Feature Section -->
   <section ref="sectionRef" class="feature-section">
+    <div class="bg-glow"></div>
 
-        <div class="container">
+    <div class="container">
+      <div class="heading-wrapper">
+        <h2
+          class="feature-title"
+          :class="featureVisible ? 'show-left' : 'hide-left'"
+        >
+          Build. Scale.
+        </h2>
+      </div>
 
-            <!-- Heading FIRST -->
-            <div class="heading-wrapper">
-                <h2
-                class="feature-title"
-                :class="featureVisible ? 'show-left' : 'hide-left'"
-                >
-                Build. Scale.
-                </h2>
-            </div>
+      <div
+        class="info-card hive-card-float"
+        :class="featureVisible ? 'show-right' : 'hide-right'"
+      >
+        <div class="corner-t-l"></div>
+        <div class="corner-t-r"></div>
+        <div class="corner-b-l"></div>
+        <div class="corner-b-r"></div>
 
-            <!-- Content -->
-            <div
-                class="info-card hive-card-float"
-                :class="featureVisible ? 'show-right' : 'hide-right'"
-            >
-                <div class="corner-t-l"></div>
-                <div class="corner-t-r"></div>
-                <div class="corner-b-l"></div>
-                <div class="corner-b-r"></div>
+        <p class="desc">
+          From strategy to execution, we turn your brand vision into measurable digital growth.
+        </p>
 
-                <p class="desc">
-                From strategy to execution, we turn your brand vision into measurable digital growth.
-                </p>
-
-                <button class="btn-primary">
-                Get Started
-                </button>
-            </div>
-
-        </div>
-    </section>
-    <section class="cert-section">
-
-        <!-- Heading -->
-        <h3 class="cert-title">
-        Certifications
-        </h3>
-
-        <!-- Slider -->
-        <div class="slider-wrapper">
-
-        <div class="logo-slider">
-            <div v-for="n in 2" :key="n" class="logo-track">
-            <div v-for="(logo, index) in logos" :key="index" class="logo-item">
-                <img :src="logo" :alt="'Certification ' + index" />
-            </div>
-            </div>
-        </div>
-
-        </div>
+        <button type="button" class="btn-primary">
+          Get Started
+        </button>
+      </div>
+    </div>
   </section>
+
+  <!-- Certifications -->
+  <section class="cert-section">
+    <h3 class="cert-title">
+      Certifications
+    </h3>
+
+    <div class="slider-wrapper">
+      <div class="logo-slider">
+        <div v-for="n in 2" :key="n" class="logo-track">
+          <div v-for="(logo, index) in logos" :key="index" class="logo-item">
+            <img :src="logo" :alt="'Certification ' + index" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geo Section -->
   <section ref="geoRef" class="geo-section">
-
-  <div class="geo-container hive-card-float" :class="geoVisible ? 'show' : ''">
-                <div class="corner-t-l"></div>
-                <div class="corner-t-r"></div>
-                <div class="corner-b-l"></div>
-                <div class="corner-b-r"></div>
-
-    <!-- LEFT IMAGE -->
-    <div class="geo-map":class="geoVisible ? 'fade-in' : ''">
-      <img :src="Globalimage" alt="Global Map" />
-    </div>
-
-    <!-- RIGHT CONTENT -->
-   <div class="geo-content" :class="geoVisible ? 'show' : ''">
-
-      <h2 class="geo-title" :class="geoVisible ? 'slide-up' : ''">
-        Your Brand <br>
-        <span class="gradient-text" :class="geoVisible ? 'slide-up delay-1' : ''">Builders in the</span> <br>
-        Digital Age
-      </h2>
-
-      <p class="show" :class="['slide-up', 'delay-1', { active: geoVisible }]">
-        Founded in 2016, <b>Techhyves</b> is a leading software house specializing in web development, design, marketing, and SEO.
-      </p>
-
-      <div class="geo-tag show" :class="geoVisible ? 'slide-up delay-2' : ''">
-        <div class="line"></div>
-        <span>Global Presence</span>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<section class="services-section">
-
-  <!-- LEFT SIDE -->
-  <div class="services-left">
-    <div class="sticky-box">
-      <h2>
-        What We <br />
-        Do Best
-      </h2>
-
-      <button class="btn-primary">
-        Discover Now
-      </button>
-    </div>
-  </div>
-
-  <!-- RIGHT SIDE -->
-  <div class="services-right">
-
-    <div 
-      v-for="service in services"
-      :key="service.title"
-      class="service-card"
-    >
-
-      <!-- TEXT -->
-      <div class="service-text">
-        <h3>{{ service.title }}</h3>
-        <p>{{ service.desc }}</p>
-      </div>
-
-      <!-- IMAGE -->
-      <div class="service-image">
-        <img :src="service.img" />
-        <div class="overlay"></div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<section ref="whyRef" class="why-section">
-
-  <!-- HEADER -->
-  <div class="why-header" :class="whyVisible ? 'show' : ''">
-    <h2 class="why-title">
-      Why Choose Us
-    </h2>
-
-    <p class="why-desc">
-      We've helped brands of all kinds and businesses of every size grow their online revenue.
-    </p>
-  </div>
-
-  <!-- IMAGE -->
-  <div class="why-image-wrapper">
-    <img 
-      :src=Team
-      class="team-img"
-      :class="whyVisible ? 'show' : ''"
-    />
-  </div>
-
-  <!-- STATS -->
-  <div class="why-stats">
-    <div 
-      v-for="(stat, i) in stats"
-      :key="i"
-      class="stat-box hive-card-float"
-      :style="{ transitionDelay: (300 + i * 150) + 'ms' }"
-      :class="whyVisible ? 'show' : ''"
-    >
-
+    <div class="geo-container hive-card-float" :class="geoVisible ? 'show' : ''">
       <div class="corner-t-l"></div>
       <div class="corner-t-r"></div>
       <div class="corner-b-l"></div>
       <div class="corner-b-r"></div>
 
-      <span class="stat-number">
-        {{ stat.value }}{{ stat.suffix }}
-      </span>
-
-      <p class="stat-text">
-        {{ stat.label }} <br>
-        <span>{{ stat.sub }}</span>
-      </p>
-
-    </div>
-  </div>
-
-</section>
-
-<section class="case-section">
-  <h2 class="case-title">Case Studies</h2>
-
-  <div class="case-grid">
-    <!-- Use the API-mapped displayedProjects -->
-    <div v-for="project in displayedProjects"
-         :key="project.title"
-         class="case-card"
-         @click="openPDF(project.pdfUrl)">
-
-      <div class="case-img">
-        <img :src="project.img" :alt="project.title" class="w-full h-full object-cover" />
+      <div class="geo-map" :class="geoVisible ? 'fade-in' : ''">
+        <img :src="Globalimage" alt="Global Map" />
       </div>
 
-      <div class="case-content">
-        <h3>{{ project.title }}</h3>
-        <!-- Note: desc comes from description in API -->
-        <p class="line-clamp-2">{{ project.desc }}</p>
-
-        <div class="tags">
-          <span v-for="tag in project.tags" :key="tag">
-            {{ tag }}
-          </span>
-        </div>
-
-        <button class="view-btn">
-          View Case Study
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="center mt-12">
-    <button class="btn-primary" @click="goToAll">
-      View All Case Studies
-    </button>
-  </div>
-</section>
-
-<section class="tech-section">
-  <div class="tech-container">
-
-    <!-- LEFT -->
-    <div class="tech-tabs">
-      <button
-        v-for="key in techKeys"
-        :key="key"
-        @click="activeTech = key"
-        :class="['tech-tab', activeTech === key ? 'active' : '']"
-      >
-        {{ techStackData[key].label }}
-      </button>
-    </div>
-
-    <!-- RIGHT -->
-    <div class="tech-content ">
-
-      <div v-if="activeTech === 'programming-languages'" class="tech-grid">
-
-        <div>
-          <h3>Front End</h3>
-          <div v-for="item in currentStack.frontEnd" :key="item" class="tech-item">
-            {{ item }}
-          </div>
-        </div>
-
-        <div>
-          <h3>Back End</h3>
-          <div v-for="item in currentStack.backEnd" :key="item" class="tech-item">
-            {{ item }}
-          </div>
-        </div>
-
-      </div>
-
-      <div v-else class="tech-grid single">
-        <div v-for="item in currentStack.items" :key="item" class="tech-item">
-          {{ item }}
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-<section class="approach-section">
-  <div class="approach-container">
-
-    <div class="approach-card ">
-
-      <!-- LEFT -->
-      <div class="approach-left">
-        <h2 class="approach-title">
-          Our Approach
+      <div class="geo-content" :class="geoVisible ? 'show' : ''">
+        <h2 class="geo-title" :class="geoVisible ? 'slide-up' : ''">
+          Your Brand <br>
+          <span class="gradient-text" :class="geoVisible ? 'slide-up delay-1' : ''">Builders in the</span> <br>
+          Digital Age
         </h2>
 
-        <p class="approach-desc">
-          Through innovation, integrity, and an unwavering commitment to excellence, 
-          we build digital systems that actually scale your business.
+        <p class="geo-text show" :class="['slide-up', 'delay-1', { active: geoVisible }]">
+          Founded in 2016, <b>Techhyves</b> is a leading software house specializing in web development, design, marketing, and SEO.
         </p>
 
-        <button class="btn-primary">
-          Get Started
+        <div class="geo-tag show" :class="geoVisible ? 'slide-up delay-2' : ''">
+          <div class="line"></div>
+          <span>Global Presence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="services-left">
+      <div class="sticky-box">
+        <h2>
+          What We <br />
+          Do Best
+        </h2>
+
+        <button type="button" class="btn-primary">
+          Discover Now
+        </button>
+      </div>
+    </div>
+
+    <div class="services-right">
+      <div
+        v-for="service in services"
+        :key="service.title"
+        class="service-card"
+      >
+        <div class="service-text">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.desc }}</p>
+        </div>
+
+        <div class="service-image">
+          <img :src="service.img" :alt="service.title" />
+          <div class="overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section ref="whyRef" class="why-section">
+    <div class="why-header" :class="whyVisible ? 'show' : ''">
+      <h2 class="why-title">
+        Why Choose Us
+      </h2>
+
+      <p class="why-desc">
+        We've helped brands of all kinds and businesses of every size grow their online revenue.
+      </p>
+    </div>
+
+    <div class="why-image-wrapper">
+      <img
+        :src="Team"
+        alt="Tech Hyves Team"
+        class="team-img"
+        :class="whyVisible ? 'show' : ''"
+      />
+    </div>
+
+    <div class="why-stats">
+      <div
+        v-for="(stat, i) in stats"
+        :key="i"
+        class="stat-box hive-card-float"
+        :style="{ transitionDelay: (300 + i * 150) + 'ms' }"
+        :class="whyVisible ? 'show' : ''"
+      >
+        <div class="corner-t-l"></div>
+        <div class="corner-t-r"></div>
+        <div class="corner-b-l"></div>
+        <div class="corner-b-r"></div>
+
+        <span class="stat-number">
+          {{ stat.value }}{{ stat.suffix }}
+        </span>
+
+        <p class="stat-text">
+          {{ stat.label }} <br>
+          <span>{{ stat.sub }}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section class="case-section">
+    <h2 class="case-title">Case Studies</h2>
+
+    <div class="case-grid">
+      <div
+        v-for="project in displayedProjects"
+        :key="project.title"
+        class="case-card"
+        @click="openPDF(project.pdfUrl)"
+      >
+        <div class="case-img">
+          <img :src="project.img" :alt="project.title" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="case-content">
+          <h3>{{ project.title }}</h3>
+          <p class="line-clamp-2">{{ project.desc }}</p>
+
+          <div class="tags">
+            <span v-for="tag in project.tags" :key="tag">
+              {{ tag }}
+            </span>
+          </div>
+
+          <button type="button" class="view-btn">
+            View Case Study
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="center mt-12">
+      <button type="button" class="btn-primary" @click="goToAll">
+        View All Case Studies
+      </button>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="tech-section">
+    <div class="tech-container">
+      <div class="tech-tabs">
+        <button
+          v-for="key in techKeys"
+          :key="key"
+          type="button"
+          @click="activeTech = key"
+          :class="['tech-tab', activeTech === key ? 'active' : '']"
+        >
+          {{ techStackData[key].label }}
         </button>
       </div>
 
-      <!-- CENTER COUNTER -->
-      <div class="approach-center">
+      <div class="tech-content">
+        <div v-if="activeTech === 'programming-languages'" class="tech-grid">
+          <div>
+            <h3>Front End</h3>
+            <div v-for="item in currentStack.frontEnd" :key="item" class="tech-item">
+              {{ item }}
+            </div>
+          </div>
+
+          <div>
+            <h3>Back End</h3>
+            <div v-for="item in currentStack.backEnd" :key="item" class="tech-item">
+              {{ item }}
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="tech-grid single">
+          <div v-for="item in currentStack.items" :key="item" class="tech-item">
+            {{ item }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach-section">
+    <div class="approach-container">
+      <div class="approach-card">
+        <div class="approach-left">
+          <h2 class="approach-title">
+            Our Approach
+          </h2>
+
+          <p class="approach-desc">
+            Through innovation, integrity, and an unwavering commitment to excellence,
+            we build digital systems that actually scale your business.
+          </p>
+
+          <button type="button" class="btn-primary">
+            Get Started
+          </button>
+        </div>
+
+        <div class="approach-center">
           <div
-    v-for="(stat, i) in stats.filter(s => s.label === 'SATISFIED')"
-    :key="i"
-    class="counter-box"
-  >
-    <h3>
-      {{ stat.value }}{{ stat.suffix }}
-    </h3>
+            v-for="(stat, i) in stats.filter(s => s.label === 'SATISFIED')"
+            :key="i"
+            class="counter-box"
+          >
+            <h3>
+              {{ stat.value }}{{ stat.suffix }}
+            </h3>
 
-    <p>
-      {{ stat.label }} <br />
-      <span>{{ stat.sub }}</span>
-    </p>
+            <p>
+              {{ stat.label }} <br />
+              <span>{{ stat.sub }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="approach-right">
+          <img :src="mobilesImg" alt="Mobile" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="testimonials-container">
+      <h2 class="testimonials-title">
+        Client Testimonials
+      </h2>
+
+      <div class="stats-box">
+        <div class="stats-grid">
+          <div class="stats-left">
+            <p class="stats-text">
+              Tech Hyves delivers impactful digital solutions that help businesses scale with clarity and performance.
+            </p>
+
+            <div class="stats-block">
+              <span class="stats-label">Years of Experience</span>
+              <h3 class="stats-number">10+</h3>
+            </div>
+          </div>
+
+          <div class="stats-right">
+            <div class="stats-block right">
+              <span class="stats-label">Satisfied Clients</span>
+              <h3 class="stats-number">215+</h3>
+            </div>
+
+            <p class="stats-quote">
+              “We deliver results through design, strategy, and technology.”
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- RIGHT IMAGE -->
-      <div class="approach-right">
-        <img :src="mobilesImg" alt="Mobile" />
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<section class="testimonials-section">
-
-  <div class="testimonials-container">
-
-    <!-- TITLE -->
-    <h2 class="testimonials-title">
-      Client Testimonials
-    </h2>
-
-    <!-- TOP STATS -->
-    <div class="stats-box">
-
-      <div class="stats-grid">
-
-        <!-- LEFT -->
-        <div class="stats-left">
-          <p class="stats-text">
-            Tech Hyves delivers impactful digital solutions that help businesses scale with clarity and performance.
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            Tech Hyves delivered outstanding website development and digital marketing that strengthened our brand and online presence.
           </p>
 
-          <div class="stats-block">
-            <span class="stats-label">Years of Experience</span>
-            <h3 class="stats-number">10+</h3>
+          <div class="testimonial-footer">
+            <div class="name-role">
+              <h4 class="name">Muhammad Tariq Amin</h4>
+              <span class="role">DIRECTOR, AL KHAIR GROUP</span>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT -->
-        <div class="stats-right">
-          <div class="stats-block right">
-            <span class="stats-label">Satisfied Clients</span>
-            <h3 
-            class="stats-number">215+</h3>
-          </div>
-
-          <p class="stats-quote">
-            “We deliver results through design, strategy, and technology.”
+        <div class="testimonial-card highlight">
+          <p class="highlites-testimonial-text">
+            Tech Hyves transformed our operations with a custom mobile app and website, delivering seamless automation and improved efficiency.
           </p>
+
+          <div class="testimonial-footer">
+            <div class="name-role">
+              <h4 class="name">Waleed Munir Sheikh</h4>
+              <span class="role">CEO, SKECHERS</span>
+            </div>
+          </div>
         </div>
 
+        <div class="testimonial-card">
+          <p class="testimonial-text">
+            Tech Hyves' SEO expertise significantly increased our website traffic and enrollment results.
+          </p>
+
+          <div class="testimonial-footer">
+            <div class="name-role">
+              <h4 class="name">Hassan Manzoor</h4>
+              <span class="role">MARKETING HEAD, SUPERIOR GROUP</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- CARDS -->
-    <div class="testimonial-grid">
-
-      <!-- CARD 1 -->
-      <div class="testimonial-card">
-        <p class="testimonial-text">
-          Tech Hyves delivered outstanding website development and digital marketing that strengthened our brand and online presence.
-        </p>
-
-        <div class="testimonial-footer">
-          <div class="name-role">
-            <h4 class="name">Muhammad Tariq Amin</h4>
-            <span class="role">DIRECTOR, AL KHAIR GROUP</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 2 (HIGHLIGHTED - YOUR THEME) -->
-      <div class="testimonial-card highlight">
-        <p class="highlites-testimonial-text">
-          Tech Hyves transformed our operations with a custom mobile app and website, delivering seamless automation and improved efficiency.
-        </p>
-
-        <div class="testimonial-footer">
-          <div class="name-role">
-            <h4 class="name">Waleed Munir Sheikh</h4>
-            <span class="role">CEO, SKECHERS</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3 -->
-      <div class="testimonial-card">
-        <p class="testimonial-text">
-          Tech Hyves' SEO expertise significantly increased our website traffic and enrollment results.
-        </p>
-
-        <div class="testimonial-footer">
-          <div class="name-role">
-            <h4 class="name">Hassan Manzoor</h4>
-            <span class="role">MARKETING HEAD, SUPERIOR GROUP</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-<section id="contact">
-<ContactForm 
-  heading="Ready to Start Your Project?" 
-  :isCareerPage="false" 
-  :image="yourProjectImageVariable" 
-/>
-</section>
+  <!-- Contact -->
+  <section id="contact">
+    <ContactForm
+      heading="Ready to Start Your Project?"
+      :isCareerPage="false"
+      :image="yourProjectImageVariable"
+    />
+  </section>
 </template>
 
 <style scoped>
@@ -625,8 +571,62 @@ section {
   padding-left: 1rem;
   padding-right: 1rem;
 }
+
+/* SHARED LOCKED TOKENS: #22D3EE -> #8B5CF6 (135deg) */
+.hero-section,
+.feature-section,
+.cert-section,
+.geo-section,
+.services-section,
+.why-section,
+.case-section,
+.tech-section,
+.approach-section,
+.testimonials-section {
+  --brand-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-text-gradient: linear-gradient(135deg, #22D3EE 0%, #8B5CF6 100%);
+  --brand-glow: 0 0 22px rgba(139, 92, 246, 0.45);
+}
+
+/* LOCKED BUTTON GRADIENT + ANGLE */
+.btn-primary,
+.view-btn:hover,
+.tech-tab.active {
+  background: var(--brand-gradient);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-weight: var(--semibold);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+}
+
+.btn-primary:hover,
+.view-btn:hover,
+.tech-tab.active {
+  transform: translateY(-2px);
+  box-shadow: var(--brand-glow);
+  filter: brightness(1.08);
+}
+
+/* LOCKED HEADING GRADIENT + ANGLE */
+.hero-title,
+.feature-title,
+.cert-title,
+.gradient-text {
+  background: var(--brand-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* HERO */
 .hero-section {
-   background: linear-gradient(
+  background: linear-gradient(
     to bottom,
     var(--bg),
     rgba(15, 23, 42, 0.95)
@@ -640,7 +640,6 @@ section {
   overflow: hidden;
 }
 
-/* Title */
 .hero-title {
   font-size: var(--text-5xl);
   font-weight: var(--bold);
@@ -648,9 +647,8 @@ section {
   letter-spacing: -1px;
 }
 
-/* Image */
 .hero-image {
-margin-top: var(--space-3);
+  margin-top: var(--space-3);
   position: relative;
   max-width: 500px;
   width: 100%;
@@ -661,16 +659,19 @@ margin-top: var(--space-3);
   border-radius: 12px;
 }
 
-/* Glow */
 .hero-glow {
   position: absolute;
   inset: -20px;
- background: radial-gradient(circle, var(--accent), transparent);
-  opacity: 0.2;
-  filter: blur(40px);
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.28) 0%,
+    rgba(139, 92, 246, 0.28) 55%,
+    transparent 75%
+  );
+  filter: blur(42px);
+  pointer-events: none;
 }
 
-/* Cards */
 .hero-cards {
   position: absolute;
   right: 5%;
@@ -680,37 +681,23 @@ margin-top: var(--space-3);
   gap: var(--space-4);
 }
 
-/* Small card */
-.small-card p {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-}
-
-/* Experience card */
-.experience-card {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-}
-
 .experience-number {
   font-size: var(--text-3xl);
   font-weight: var(--bold);
-  color: var(--accent);
+  color: #22D3EE;
+  text-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
 }
 
 .muted {
   color: var(--text-muted);
 }
 
-
-/* Featured Section */
-
+/* FEATURED SECTION */
 .feature-section {
   position: relative;
   width: 100%;
   padding: 6rem 0;
-   background: linear-gradient(
+  background: linear-gradient(
     to top,
     var(--bg),
     rgba(15, 23, 42, 0.95)
@@ -720,20 +707,24 @@ margin-top: var(--space-3);
   justify-content: center;
 }
 
-/* Glow */
 .bg-glow {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 500px;
-  height: 500px;
+  width: 520px;
+  height: 520px;
   transform: translateY(-50%);
-  background: rgba(34, 211, 238, 0.08);
-  filter: blur(120px);
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.14) 0%,
+    rgba(139, 92, 246, 0.14) 55%,
+    transparent 75%
+  );
+  filter: blur(110px);
   border-radius: 50%;
+  pointer-events: none;
 }
 
-/* Layout */
 .container {
   display: flex;
   align-items: center;
@@ -741,15 +732,17 @@ margin-top: var(--space-3);
   gap: var(--space-8);
 }
 
-
-/* LEFT CARD */
 .info-card {
   width: 320px;
   padding: var(--space-6);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(139, 92, 246, 0.35);
   border-radius: 14px;
   transition: all 1s ease;
+}
+
+.info-card:hover {
+  border-color: #22D3EE;
 }
 
 .desc {
@@ -759,24 +752,6 @@ margin-top: var(--space-3);
   line-height: 1.6;
 }
 
-/* BUTTON */
-.btn-primary {
-  background: linear-gradient(90deg, #22d3ee, #3b82f6);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-weight: var(--semibold);
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.btn-primary:hover {
-  background: #2563eb;
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
-}
-
-/* RIGHT HEADING */
 .heading-wrapper {
   flex: 1;
   overflow: hidden;
@@ -785,13 +760,11 @@ margin-top: var(--space-3);
 .feature-title {
   font-size: clamp(3rem, 8vw, 9rem);
   font-weight: var(--bold);
-  color: var(--text-primary);
   letter-spacing: -2px;
   white-space: nowrap;
   transition: all 1s ease;
 }
 
-/* ANIMATION STATES */
 .hide-left {
   opacity: 0;
   transform: translateX(-80px);
@@ -812,7 +785,7 @@ margin-top: var(--space-3);
   transform: translateX(0);
 }
 
-
+/* CERTIFICATIONS */
 .cert-section {
   width: 100%;
   padding: var(--space-9) 0;
@@ -824,25 +797,19 @@ margin-top: var(--space-3);
   overflow: hidden;
 }
 
-/* TITLE */
 .cert-title {
   font-size: var(--text-2xl);
   font-weight: var(--bold);
   letter-spacing: -1px;
   text-transform: uppercase;
-  background: linear-gradient(to right, var(--accent), var(--secondary));
-  -webkit-background-clip: text;
-  color: transparent;
 }
 
-/* SLIDER WRAPPER */
 .slider-wrapper {
   width: 100%;
   position: relative;
   overflow: hidden;
 }
 
-/* EDGE FADE */
 .slider-wrapper::before,
 .slider-wrapper::after {
   content: "";
@@ -863,7 +830,6 @@ margin-top: var(--space-3);
   background: linear-gradient(to left, var(--bg), transparent);
 }
 
-/* SLIDER */
 .logo-slider {
   display: flex;
   width: max-content;
@@ -874,7 +840,6 @@ margin-top: var(--space-3);
   display: flex;
 }
 
-/* LOGO ITEM */
 .logo-item {
   width: 280px;
   display: flex;
@@ -887,8 +852,6 @@ margin-top: var(--space-3);
   width: 260px;
   height: auto;
   object-fit: contain;
-
-  /* clean grayscale look */
   filter: grayscale(100%) brightness(1.5);
   opacity: 0.6;
   transition: 0.3s ease;
@@ -898,6 +861,8 @@ margin-top: var(--space-3);
   filter: none;
   opacity: 1;
 }
+
+/* GEO SECTION */
 .geo-section {
   width: 100%;
   padding: var(--space-9) 0;
@@ -917,6 +882,8 @@ margin-top: var(--space-3);
   opacity: 0;
   transform: translateY(40px);
   transition: all 0.8s ease;
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 24px;
 }
 
 .geo-container.show {
@@ -924,7 +891,6 @@ margin-top: var(--space-3);
   transform: translateY(0);
 }
 
-/* LEFT IMAGE */
 .geo-map {
   flex: 1;
   opacity: 0;
@@ -934,7 +900,7 @@ margin-top: var(--space-3);
 
 .geo-map img {
   width: 100%;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .geo-map.fade-in {
@@ -942,12 +908,10 @@ margin-top: var(--space-3);
   transform: scale(1);
 }
 
-/* RIGHT CONTENT */
 .geo-content {
   flex: 1;
 }
 
-/* TITLE */
 .geo-title {
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: var(--bold);
@@ -963,7 +927,6 @@ margin-top: var(--space-3);
   transform: translateY(0);
 }
 
-/* TEXT */
 .geo-text {
   margin-top: var(--space-5);
   font-size: var(--text-base);
@@ -978,7 +941,6 @@ margin-top: var(--space-3);
   transition-delay: 0.2s;
 }
 
-/* TAG */
 .geo-tag {
   margin-top: var(--space-6);
   display: flex;
@@ -993,19 +955,13 @@ margin-top: var(--space-3);
   transition-delay: 0.4s;
 }
 
-.geo-tag.line {
+.geo-tag .line {
   width: 50px;
-  height: 1px;
-  background: var(--accent);
+  height: 2px;
+  background: var(--brand-gradient);
 }
 
-/* GRADIENT */
-.gradient-text {
-  background: linear-gradient(to right, var(--accent), var(--secondary));
-  -webkit-background-clip: text;
-  color: transparent;
-}
-/* MAIN LAYOUT */
+/* SERVICES */
 .services-section {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -1013,11 +969,6 @@ margin-top: var(--space-3);
   padding: 6rem 2rem;
   max-width: 1200px;
   margin: auto;
-}
-
-/* LEFT SIDE */
-.services-left {
-  position: relative;
 }
 
 .sticky-box {
@@ -1032,24 +983,21 @@ margin-top: var(--space-3);
   margin-bottom: 2rem;
 }
 
-/* RIGHT SIDE */
 .services-right {
   display: flex;
   flex-direction: column;
   gap: 3rem;
 }
 
-/* CARD */
 .service-card {
   display: grid;
   grid-template-columns: 1fr 320px;
   align-items: center;
   gap: 2rem;
   padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.22);
 }
 
-/* TEXT */
 .service-text h3 {
   font-size: 2.2rem;
   font-weight: 800;
@@ -1057,24 +1005,23 @@ margin-top: var(--space-3);
 }
 
 .service-text p {
-  color: #aaa;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
-/* IMAGE */
 .service-image {
   position: relative;
   height: 180px;
   border-radius: 24px;
   overflow: hidden;
-  background: #111;
+  background: #0F172A;
+  border: 1px solid rgba(139, 92, 246, 0.28);
 }
 
 .service-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  
   transition: 0.5s ease;
 }
 
@@ -1085,9 +1032,10 @@ margin-top: var(--space-3);
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  background: linear-gradient(to top, rgba(2, 6, 23, 0.72), transparent);
 }
-/* SECTION */
+
+/* WHY CHOOSE US */
 .why-section {
   width: 100%;
   padding: var(--space-1) 0;
@@ -1098,7 +1046,6 @@ margin-top: var(--space-3);
   overflow: hidden;
 }
 
-/* HEADER */
 .why-header {
   text-align: center;
   max-width: 600px;
@@ -1124,10 +1071,9 @@ margin-top: var(--space-3);
   font-size: var(--text-md);
 }
 
-/* IMAGE */
 .why-image-wrapper {
   width: 100%;
-   margin-bottom: -60px; 
+  margin-bottom: -60px;
   max-width: 1000px;
   aspect-ratio: 16/9;
 }
@@ -1135,7 +1081,6 @@ margin-top: var(--space-3);
 .team-img {
   width: 100%;
   height: 100%;
- 
   object-fit: contain;
   opacity: 0;
   transform: translateY(40px) scale(1.1);
@@ -1148,7 +1093,6 @@ margin-top: var(--space-3);
   transform: translateY(0) scale(1.05);
 }
 
-/* STATS GRID */
 .why-stats {
   width: 100%;
   max-width: 1000px;
@@ -1158,7 +1102,6 @@ margin-top: var(--space-3);
   margin-top: -40px;
 }
 
-/* STAT BOX */
 .stat-box {
   padding: var(--space-5);
   display: flex;
@@ -1167,6 +1110,8 @@ margin-top: var(--space-3);
   opacity: 0;
   transform: translateY(40px);
   transition: 0.6s ease;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 16px;
 }
 
 .stat-box.show {
@@ -1174,11 +1119,10 @@ margin-top: var(--space-3);
   transform: translateY(0);
 }
 
-/* TEXT */
 .stat-number {
   font-size: var(--text-2xl);
   font-weight: var(--bold);
-  color: var(--accent);
+  color: #22D3EE;
 }
 
 .stat-text {
@@ -1191,22 +1135,20 @@ margin-top: var(--space-3);
   color: var(--text-muted);
 }
 
-/* SECTION */
-.case-section{
+/* CASE STUDIES */
+.case-section {
   padding: 6rem 2rem;
   background: var(--bg);
   text-align: center;
 }
 
-/* TITLE */
-.case-title{
+.case-title {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 900;
   margin-bottom: 4rem;
 }
 
-/* GRID */
-.case-grid{
+.case-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
@@ -1214,102 +1156,85 @@ margin-top: var(--space-3);
   margin: auto;
 }
 
-/* CARD */
-.case-card{
+.case-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
-  transition: 0.4s ease;
+  transition: 0.35s ease;
 }
 
-.case-card:hover{
+.case-card:hover {
   transform: translateY(-10px);
-  border-color: var(--accent);
+  border-color: #8B5CF6;
+  box-shadow: var(--brand-glow);
 }
 
-/* IMAGE */
-.case-img{
+.case-img {
   height: 200px;
   overflow: hidden;
 }
 
-.case-img img{
+.case-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: 0.5s ease;
 }
 
-.case-card:hover img{
+.case-card:hover img {
   transform: scale(1.1);
 }
 
-/* CONTENT */
-.case-content{
+.case-content {
   padding: 1.5rem;
   text-align: left;
 }
 
-.case-content h3{
+.case-content h3 {
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
 }
 
-.case-content p{
+.case-content p {
   color: var(--text-secondary);
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
 
-/* TAGS */
-.tags{
+.tags {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
   margin-bottom: 1rem;
 }
 
-.tags span{
+.tags span {
   font-size: 10px;
   padding: 5px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(139, 92, 246, 0.35);
   border-radius: 20px;
-  color: var(--text-muted);
+  color: #E9D5FF;
 }
 
-/* BUTTON */
-.view-btn{
+.view-btn {
   background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid #8B5CF6;
+  color: #22D3EE;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.25s ease;
 }
 
-.view-btn:hover{
-  background: var(--accent);
-  color: #000;
-}
-
-/* CENTER */
-.center{
+.center {
   margin-top: 3rem;
 }
 
-.tech-section{
-  padding: 6rem 0;
-}
-
-.tech-title{
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 4rem;
-}
-
+/* TECH STACK */
 .tech-section {
   padding: var(--space-9) 0;
   display: flex;
@@ -1324,7 +1249,6 @@ margin-top: var(--space-3);
   gap: var(--space-8);
 }
 
-/* LEFT TABS */
 .tech-tabs {
   display: flex;
   flex-direction: column;
@@ -1335,6 +1259,7 @@ margin-top: var(--space-3);
   padding: 12px 18px;
   border-radius: 999px;
   border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--text-muted);
   cursor: pointer;
   transition: 0.3s ease;
@@ -1342,44 +1267,47 @@ margin-top: var(--space-3);
 }
 
 .tech-tab:hover {
-  border-color: var(--accent);
+  border-color: #22D3EE;
+  color: #FFFFFF;
 }
 
 .tech-tab.active {
-  background: var(--secondary);
-  color: #fff;
-  border-color: var(--secondary);
-  box-shadow: 0 0 20px rgba(59,130,246,0.3);
+  border-radius: 999px;
 }
 
-/* RIGHT CONTENT */
 .tech-content {
   padding: var(--space-7);
   position: relative;
   overflow: hidden;
-   /* 👇 REAL VISIBILITY */
-  box-shadow: 
-    0 10px 30px rgba(0, 0, 0, 0.4),   /* depth */
-    0 0 20px rgba(59, 130, 246, 0.15); /* subtle glow */
-
+  background: var(--surface);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px rgba(2, 6, 23, 0.45),
+    0 0 24px rgba(139, 92, 246, 0.16);
   transition: all 0.3s ease;
 }
+
 .tech-content::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at top right, rgba(59,130,246,0.15), transparent);
+  background: radial-gradient(
+    circle at top right,
+    rgba(34, 211, 238, 0.14),
+    transparent 65%
+  );
   pointer-events: none;
 }
+
 .tech-content:hover {
   transform: translateY(-6px);
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.6),
-    0 0 30px rgba(59, 130, 246, 0.25);
+  box-shadow:
+    0 20px 50px rgba(2, 6, 23, 0.65),
+    0 0 32px rgba(139, 92, 246, 0.3);
 }
 
-/* GRID */
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1390,7 +1318,6 @@ margin-top: var(--space-3);
   grid-template-columns: repeat(2, 1fr);
 }
 
-/* ITEM */
 .tech-item {
   padding: var(--space-4);
   border: 1px solid var(--border);
@@ -1399,7 +1326,7 @@ margin-top: var(--space-3);
 }
 
 .tech-item:hover {
-  border-color: var(--accent);
+  border-color: #22D3EE;
   transform: translateY(-4px);
 }
 
@@ -1407,83 +1334,73 @@ margin-top: var(--space-3);
   margin-bottom: var(--space-3);
 }
 
-/* SECTION */
+/* APPROACH */
 .approach-section {
   padding: var(--space-4) 0;
   display: flex;
   justify-content: center;
 }
 
-/* CONTAINER (fix your mobile issue too) */
 .approach-container {
   width: 100%;
   max-width: 1200px;
   padding: 0 var(--space-4);
 }
 
-/* CARD */
 .approach-card {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
-  
-  /* Padding top aur bottom ko 2rem ya 1.5rem par set karein */
-  padding: 1.5rem 3rem; 
-  
+  padding: 1.5rem 3rem;
   border-radius: 24px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  
-  /* Height auto rakhein taake extra space na banay */
-  min-height: unset; 
-  overflow: visible; 
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  min-height: unset;
+  overflow: visible;
 }
 
-
-/* LEFT */
 .approach-left {
   max-width: 320px;
   display: flex;
   flex-direction: column;
-  gap: 12px; /* Title, Desc aur Button ke darmiyan gap kam karein */
+  gap: 12px;
 }
 
 .approach-title {
   font-size: var(--text-2xl);
   font-weight: var(--bold);
-  margin-bottom: 0; /* Extra margin hatayein */
+  margin-bottom: 0;
 }
 
 .approach-desc {
   font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.5;
-  margin-bottom: 5px; /* Button se pehle ka gap kam kiya */
+  margin-bottom: 5px;
 }
 
-/* CENTER COUNTER */
 .approach-center {
   position: absolute;
-  left: 55%; /* Image ke thora kareeb lane ke liye */
+  left: 55%;
   transform: translateX(-50%);
   z-index: 15;
 }
+
 .counter-box {
-  background: rgba(255,255,255,0.03);
+  background: rgba(15, 23, 42, 0.72);
   backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(139, 92, 246, 0.4);
   padding: var(--space-4);
   border-radius: 16px;
   text-align: center;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
 }
 
 .counter-box h3 {
   font-size: var(--text-2xl);
-  color: var(--accent);
+  color: #22D3EE;
   font-weight: var(--bold);
 }
 
@@ -1493,7 +1410,6 @@ margin-top: var(--space-3);
   text-transform: uppercase;
 }
 
-/* RIGHT IMAGE */
 .approach-right {
   position: absolute;
   right: 150px;
@@ -1502,170 +1418,157 @@ margin-top: var(--space-3);
 }
 
 .approach-right img {
-  width: 340px; /* Size reference image ke mutabiq thora bara karein */
+  width: 340px;
   height: auto;
-  /* Rotate ko adjust karein jesa image mein hai */
-  transform: rotate(-10deg); 
+  transform: rotate(-10deg);
   display: block;
-  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5)); /* Thora shadow depth ke liye */
+  filter: drop-shadow(0 20px 50px rgba(2, 6, 23, 0.55));
+  transition: 0.35s ease;
 }
 
 .approach-right img:hover {
   transform: rotate(-5deg) scale(1.05);
 }
 
-.testimonials-section{
+/* TESTIMONIALS */
+.testimonials-section {
   padding: 6rem 2rem;
 }
 
-.testimonials-container{
+.testimonials-container {
   max-width: 1100px;
   margin: auto;
 }
-/* TITLE */
-.testimonials-title{
-  text-align:center;
+
+.testimonials-title {
+  text-align: center;
   font-size: 3rem;
   font-weight: 900;
   margin-bottom: 3rem;
 }
 
-/* STATS */
-.stats-box{
+.stats-box {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(139, 92, 246, 0.3);
   border-radius: 2rem;
   padding: 3rem;
   margin-bottom: 3rem;
 }
 
-
-.stats-grid{
-  display:flex;
-  justify-content:space-between;
-  gap:2rem;
+.stats-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
 }
 
-.stats-text{
+.stats-text {
   color: var(--text-secondary);
   max-width: 280px;
   font-size: 0.9rem;
   line-height: 1.6;
 }
 
-.stats-block{
+.stats-block {
   margin-top: 2rem;
 }
 
-.stats-block.right{
-  text-align:right;
+.stats-block.right {
+  text-align: right;
 }
 
-.stats-label{
+.stats-label {
   font-size: 10px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 2px;
 }
 
-.stats-number{
+.stats-number {
   font-size: 3rem;
   font-weight: 900;
-  color: var(--accent);
+  color: #22D3EE;
 }
 
-/* GRID */
 .testimonial-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-/* CARD STRUCTURE FIX (IMPORTANT) */
-.testimonial-card{
+.testimonial-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1.5rem;
   padding: 2rem;
-  display:flex;
-  flex-direction:column;
-
+  display: flex;
+  flex-direction: column;
   min-height: 280px;
 }
 
-/* FORCE EQUAL SPACING BEHAVIOR */
-.highlites-testimonial-text{
+.highlites-testimonial-text,
+.testimonial-text {
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.6;
-
-  flex: 1; /* pushes footer down */
-}
-.testimonial-text{
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  flex: 1; /* pushes footer down */
+  flex: 1;
 }
 
-/* FOOTER ALWAYS SAME LINE */
-.testimonial-footer{
-  margin-top:auto;
-  display:flex;
-  align-items:flex-end;
+.testimonial-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
 }
 
-/* NAME ALIGNMENT FIX */
-.name-role{
-  display:flex;
-  flex-direction:column;
+.name-role {
+  display: flex;
+  flex-direction: column;
   gap: 4px;
 }
 
-.name{
-  color:white;
-  font-weight:800;
+.name {
+  color: #FFFFFF;
+  font-weight: 800;
   font-size: 0.95rem;
-  line-height:1;
+  line-height: 1;
 }
 
-.role{
+.role {
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text-muted);
-  line-height:1;
+  line-height: 1;
 }
 
-/* HIGHLIGHT (YOUR THEME) */
-.highlight{
+.highlight {
   background: linear-gradient(
     135deg,
-    rgba(59, 130, 246, 0.15),
-    rgba(34, 211, 238, 0.08)
+    rgba(34, 211, 238, 0.16),
+    rgba(139, 92, 246, 0.24)
   );
-  border: 1px solid var(--secondary);
-  box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+  border: 1px solid rgba(139, 92, 246, 0.7);
+  box-shadow: var(--brand-glow);
   transform: scale(1.05);
 }
 
-
-.highlight .role{
-  color: rgba(255,255,255,0.7);
+.highlight .role {
+  color: rgba(255, 255, 255, 0.78);
 }
-/* Responsive */
-/* Desktop only */
+
+/* RESPONSIVE */
 @media (min-width: 769px) {
   .container {
-    flex-direction: row-reverse; /* MAGIC */
+    flex-direction: row-reverse;
   }
 }
+
 @media (max-width: 1024px) {
   .hero-cards {
     position: static;
     margin-top: var(--space-6);
     align-items: center;
   }
+
   .services-section {
     grid-template-columns: 1fr;
   }
@@ -1683,16 +1586,19 @@ margin-top: var(--space-3);
   }
 
   .why-section {
-    margin-right:10px;
+    margin-right: 10px;
   }
+
   .why-stats {
     grid-template-columns: repeat(2, 1fr);
     margin-top: -20px;
   }
-  .case-grid{
+
+  .case-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-   .tech-container {
+
+  .tech-container {
     grid-template-columns: 1fr;
   }
 
@@ -1706,7 +1612,7 @@ margin-top: var(--space-3);
   }
 
   .approach-card {
-    overflow: hidden; /* Mobile par wapis hide kar dein ya normal flow rakhein */
+    overflow: hidden;
     flex-direction: column;
     text-align: center;
     padding-bottom: 2rem;
@@ -1720,65 +1626,69 @@ margin-top: var(--space-3);
   .approach-left {
     max-width: 100%;
   }
-.approach-right {
-    position: static; /* Absolute khatam */
+
+  .approach-right {
+    position: static;
     transform: none;
     margin-top: 2rem;
   }
+
   .approach-right img {
     width: 280px;
     transform: none;
   }
-  .testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 768px) {
-    section {
+  section {
     padding-left: 1.2rem;
     padding-right: 1.2rem;
   }
-    .hero-section {
+
+  .hero-section {
     min-height: auto;
     padding-top: var(--space-6);
     gap: var(--space-5);
   }
+
   .hero-title {
-      margin-top: 1.5rem;
-      font-size: 2.6rem !important;
-      text-align: center;
-      line-height: 2.5;
-    font-size: var(--text-3xl);
+    margin-top: 1.5rem;
+    font-size: 2.6rem !important;
+    text-align: center;
+    line-height: 2.5;
   }
 
   .hero-image {
-      margin-top: var(--space-3);
+    margin-top: var(--space-3);
     max-width: 70%;
   }
+
   .hero-cards {
     display: none;
   }
 
-.container {
+  .container {
     flex-direction: column;
     text-align: center;
     gap: var(--space-5);
   }
-.feature-section {
-    padding: var(--space-7) 0; /* 48px */
-  }
-  .feature-title {
-    white-space: normal;
+
+  .feature-section {
+    padding: var(--space-7) 0;
   }
 
-    .info-card {
+  .feature-title {
+    white-space: normal;
+    font-size: clamp(2.5rem, 12vw, 9rem);
+  }
+
+  .info-card {
     background: transparent;
     border: none;
     padding: 0;
     box-shadow: none;
   }
-   /* remove corners */
+
   .info-card [class^="corner-"] {
     display: none;
   }
@@ -1791,27 +1701,25 @@ margin-top: var(--space-3);
     display: inline-block;
     margin-top: var(--space-4);
   }
-  .feature-title {
-  font-size: clamp(2.5rem, 12vw, 9rem);
-}
+
   .cert-section {
     padding: var(--space-7) 0;
   }
 
   .logo-item {
-     width: 200px; 
+    width: 200px;
     padding: 0 var(--space-3);
   }
 
   .logo-item img {
-  width: 130px; /* was 140px */
-}
+    width: 130px;
+  }
 
   .cert-title {
     font-size: var(--text-xl);
   }
 
- .geo-container {
+  .geo-container {
     flex-direction: column;
     text-align: center;
     padding: var(--space-5);
@@ -1820,35 +1728,16 @@ margin-top: var(--space-3);
   .geo-tag {
     justify-content: center;
   }
-   section.relative {
-    padding: 4rem 1.5rem;
-  }
 
   h2 {
     font-size: 2.8rem !important;
     line-height: 1.1;
   }
 
-  .group {
-    padding-bottom: 2rem;
-  }
-
-  .group > div {
-    gap: 1.5rem;
-  }
-
-  .group img {
-    height: 180px;
-    border-radius: 1.5rem;
-  }
-
-  .service-title {
-    font-size: 2rem;
-  }
-   .why-stats {
+  .why-stats {
     grid-template-columns: 1fr;
     margin-top: 0;
-    padding:30px;
+    padding: 30px;
   }
 
   .why-title {
@@ -1859,32 +1748,32 @@ margin-top: var(--space-3);
     justify-content: center;
     text-align: center;
   }
-  .case-grid{
+
+  .case-grid {
     grid-template-columns: 1fr;
   }
 
-  .case-content{
+  .case-content {
     text-align: center;
   }
-  .case-content .tags {
-  justify-content: center;
-}
 
-.case-content .tags span {
-  text-align: center;
-}
+  .case-content .tags {
+    justify-content: center;
+  }
+
   .tech-grid {
     grid-template-columns: 1fr;
   }
- .testimonial-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  overflow: visible; /* important */
-}
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    overflow: visible;
+  }
 
   .testimonial-card {
-    min-width: 85%; /* 👈 only ONE visible */
+    min-width: 85%;
     flex-shrink: 0;
     scroll-snap-align: center;
   }
@@ -1898,21 +1787,13 @@ margin-top: var(--space-3);
   .hero-title {
     font-size: var(--text-xl);
   }
+
   h2 {
     font-size: 2.2rem !important;
   }
-
-  .group img {
-    height: 160px;
-  }
 }
 
-
-
-
-
-
-
+/* KEYFRAMES */
 @keyframes slideFromRight {
   to {
     opacity: 1;
@@ -1933,11 +1814,12 @@ margin-top: var(--space-3);
     transform: translateY(0);
   }
 }
+
 @keyframes scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
-/* TEXT: right → left */
+
 .animate-text {
   opacity: 0;
   transform: translateX(80px);
@@ -1945,7 +1827,6 @@ margin-top: var(--space-3);
   animation-delay: 0.5s;
 }
 
-/* LAPTOP: pop effect */
 .animate-laptop {
   opacity: 0;
   transform: scale(0.8);
@@ -1953,11 +1834,10 @@ margin-top: var(--space-3);
   animation-delay: 0.6s;
 }
 
-/* CARDS: bottom → top */
 .animate-cards {
   opacity: 0;
   transform: translateY(80px);
-   animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: 1.5s;
 }
 </style>

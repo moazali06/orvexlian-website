@@ -85,14 +85,14 @@ const handleSubmit = async () => {
       <div v-if="popup.show" :class="['popup-toast', popup.success ? 'popup-success' : 'popup-error']">
         <span class="popup-icon">{{ popup.success ? '✅' : '❌' }}</span>
         <span class="popup-msg">{{ popup.message }}</span>
-        <button class="popup-close" @click="popup.show = false">✕</button>
+        <button type="button" class="popup-close" @click="popup.show = false">✕</button>
       </div>
     </transition>
 
     <div class="form-card">
 
       <!-- CLOSE -->
-      <button class="close-btn" @click="emit('close')">✕</button>
+      <button type="button" class="close-btn" @click="emit('close')">✕</button>
 
       <!-- LEFT -->
       <div class="form-left">
@@ -121,8 +121,14 @@ const handleSubmit = async () => {
           <!-- PHONE -->
           <div class="field">
             <label>Phone *</label>
-            <input v-model="formData.phone" type="tel" class="form-input" required
-              pattern="(\+92|0)[0-9]{10}" placeholder="03001234567" />
+            <input
+              v-model="formData.phone"
+              type="tel"
+              class="form-input"
+              required
+              pattern="(\+92|0)[0-9]{10}"
+              placeholder="03001234567"
+            />
           </div>
 
           <!-- LINKS -->
@@ -147,7 +153,7 @@ const handleSubmit = async () => {
           <div class="field">
             <label>Resume * <span class="required-note">(PDF, DOC — required)</span></label>
             <div :class="['file-box', !formData.resume ? 'file-empty' : 'file-filled']">
-              <input type="file" accept=".pdf,.doc,.docx" @change="handleFileUpload" class="file-input" required/>
+              <input type="file" accept=".pdf,.doc,.docx" @change="handleFileUpload" class="file-input" required />
               <span class="file-icon">📄</span>
               <span class="file-label">
                 {{ formData.resume ? formData.resume.name : 'Click to upload your CV' }}
@@ -164,7 +170,7 @@ const handleSubmit = async () => {
 
       <!-- RIGHT IMAGE -->
       <div class="form-right">
-        <img src="../assets/img/Project.webp" />
+        <img src="../assets/img/Project.webp" alt="Application preview" />
       </div>
 
     </div>
@@ -252,6 +258,7 @@ const handleSubmit = async () => {
 .form-title {
   font-size: var(--text-3xl);
   font-weight: var(--bold);
+  color: #FFFFFF;
 }
 
 .form-grid {
@@ -287,7 +294,14 @@ const handleSubmit = async () => {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border);
-  color: white;
+  color: #FFFFFF;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-input:focus {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
 }
 
 .form-input::placeholder {
@@ -310,7 +324,7 @@ const handleSubmit = async () => {
 }
 
 .file-empty {
-  border-color: rgba(248, 113, 113, 0.5);  /* red hint when empty */
+  border-color: rgba(248, 113, 113, 0.5);
   background: rgba(248, 113, 113, 0.04);
 }
 
@@ -344,13 +358,21 @@ const handleSubmit = async () => {
 }
 
 .form-btn {
-  background: linear-gradient(90deg, #22D3EE, #3B82F6);
-  padding: 10px;
+  background: linear-gradient(135deg, #6366F1 0%, #2563EB 100%);
+  padding: 12px 24px;
   border-radius: 10px;
-  color: white;
+  color: #FFFFFF;
   font-weight: 700;
   cursor: pointer;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.form-btn:hover {
+  background: linear-gradient(135deg, #8B5CF6 0%, #2563EB 100%);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.45);
+  transform: translateY(-1px);
 }
 
 .form-right {
@@ -369,10 +391,15 @@ const handleSubmit = async () => {
   right: 15px;
   background: transparent;
   border: none;
-  color: white;
+  color: #FFFFFF;
   font-size: 18px;
   cursor: pointer;
   z-index: 10;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #22D3EE;
 }
 
 @media (max-width: 768px) {

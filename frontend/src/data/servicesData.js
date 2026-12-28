@@ -151,7 +151,7 @@ export const servicesData = {
     whatWeDo: {
       title: "What We Do",
       description: "From concept to launch, we build ecommerce platforms that users love and businesses rely on for high-volume sales and seamless management.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/Ecommerce.webp",
       stats: { value: "180+", label: "Stores Launched" }
     },
 
@@ -216,7 +216,7 @@ export const servicesData = {
     whatWeDo: {
       title: "What We Do",
       description: "Whether you need a consumer app, business tool, e-commerce experience, or enterprise platform our team brings your vision to life with user-focused development and cutting-edge technology. From concept to launch, we build apps that users love and businesses rely on.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/Mobile-AppDevelopment.webp",
       stats: { value: "180+", label: "Stores Launched" }
     },
 
@@ -286,7 +286,7 @@ export const servicesData = {
     whatWeDo: {
       title: "What We Do",
       description: "Whether you need a consumer app, business tool, e-commerce experience, or enterprise platform our team brings your vision to life with user-focused development and cutting-edge technology. From concept to launch, we build apps that users love and businesses rely on.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/Mobile-AppDevelopment.webp",
       stats: { value: "180+", label: "Stores Launched" }
     },
 
@@ -356,7 +356,7 @@ export const servicesData = {
     whatWeDo: {
       title: "What We Do",
       description: "Whether you need a corporate website, e-commerce store, portfolio, or custom web services, we combine design, technology, and strategy to create a powerful digital presence for your brand.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/Web-Development.webp",
       stats: { value: "180+", label: "Stores Launched" }
     },
 
@@ -430,7 +430,7 @@ export const servicesData = {
     whatWeDo: {
       title: "Why Tech Hyves (B2B TRUST BLOCK)",
       description: "We work closely with founders, managers, and leadership teams to deliver reliable execution, predictable outcomes, and scalable growth.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/Mobiles.webp",
       stats: { value: "250+", label: "Satisfied Clients" }
     },
 
@@ -450,7 +450,26 @@ export const servicesData = {
         description: "Robust system architecture designed to support complex operations, high traffic, and long-term scalability.",
         features: ["Modular and scalable system design", "Cloud-based infrastructure", "Performance optimization"]
       }
+    ],
+    faqs: [
+      { 
+        q: "How do you scope and price a B2B engagement?", 
+        a: "We start with a discovery call to map out deliverables, integrations, timelines, and compliance requirements, then provide a transparent fixed-scope or milestone-based quote with no hidden fees." 
+      },
+      { 
+        q: "How do you handle security, IP ownership, and NDAs?", 
+        a: "We sign mutual NDAs before sharing architecture or business data, follow role-based access and encrypted environments during delivery, and transfer 100% of custom IP and source ownership upon agreed milestones." 
+      },
+      { 
+        q: "Can you integrate with our existing enterprise stack and workflows?", 
+        a: "Yes—we design around your current CRM, ERP, auth providers, APIs, and CI/CD pipelines so teams can adopt the solution without disrupting live operations." 
+      },
+      { 
+        q: "What does post-launch support and SLA coverage look like?", 
+        a: "Every engagement includes a post-launch stabilization window, followed by optional retainer plans covering monitoring, bug fixes, performance tuning, and priority response SLAs." 
+      }
     ]
+    
   },
   "graphic-designing": {
     title: "Graphic Desiging",
@@ -476,7 +495,7 @@ export const servicesData = {
     whatWeDo: {
       title: "What We Do",
       description: "Our design team focuses on creativity, consistency, and brand alignment—ensuring every visual asset enhances recognition, engagement, and long-term brand value.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/Graphic-Designing.webp",
       stats: { value: "180+", label: "Stores Launched" }
     },
 
@@ -551,7 +570,7 @@ export const servicesData = {
     whatWeDo: {
       title: "What We Do",
       description: "We help businesses navigate evolving tech landscapes by providing high-caliber professionals for app and web development services and ecommerce solutions, who integrate seamlessly into your existing workflows and culture.",
-      image: "/src/assets/img/whatwedo-ecommerce.png",
+      image: "/src/assets/img/staff-augmentation.webp",
       stats: { value: "180+", label: "Stores Launched" }
     },
 
