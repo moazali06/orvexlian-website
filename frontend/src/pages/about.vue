@@ -9,10 +9,10 @@ import AOS from 'aos'
 import 'aos/dist/aos.css'
 
 // Local static expert images (Render restart safe)
-import azhanImg from '../assets/img/experts/muhammad-azhan.webp'
-import imanImg from '../assets/img/experts/iman-fatima.webp'
-import moazImg from '../assets/img/experts/moaz-ali.webp'
-import burhanImg from '../assets/img/experts/muhammad-burhan.webp'
+import azhanImg from '../assets/img/experts/muhammad-azhan.png'
+import imanImg from '../assets/img/experts/iman-fatima.png'
+import moazImg from '../assets/img/experts/moaz-ali.png'
+import burhanImg from '../assets/img/experts/muhammad-burhan.png'
 
 // Component Imports
 import ContactForm from '../components/ContactForm.vue'
