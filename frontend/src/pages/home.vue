@@ -491,7 +491,7 @@ onMounted(() => {
         <div class="stats-grid">
           <div class="stats-left">
             <p class="stats-text">
-              Tech Hyves delivers impactful digital solutions that help businesses scale with clarity and performance.
+              ORVEXLIAN delivers impactful digital solutions that help businesses scale with clarity and performance.
             </p>
 
             <div class="stats-block">
@@ -516,7 +516,7 @@ onMounted(() => {
       <div class="testimonial-grid">
         <div class="testimonial-card">
           <p class="testimonial-text">
-            Tech Hyves delivered outstanding website development and digital marketing that strengthened our brand and online presence.
+            ORVEXLIAN delivered outstanding website development and digital marketing that strengthened our brand and online presence.
           </p>
 
           <div class="testimonial-footer">
@@ -529,7 +529,7 @@ onMounted(() => {
 
         <div class="testimonial-card highlight">
           <p class="highlites-testimonial-text">
-            Tech Hyves transformed our operations with a custom mobile app and website, delivering seamless automation and improved efficiency.
+            ORVEXLIAN transformed our operations with a custom mobile app and website, delivering seamless automation and improved efficiency.
           </p>
 
           <div class="testimonial-footer">
@@ -542,7 +542,7 @@ onMounted(() => {
 
         <div class="testimonial-card">
           <p class="testimonial-text">
-            Tech Hyves' SEO expertise significantly increased our website traffic and enrollment results.
+            ORVEXLIAN' SEO expertise significantly increased our website traffic and enrollment results.
           </p>
 
           <div class="testimonial-footer">

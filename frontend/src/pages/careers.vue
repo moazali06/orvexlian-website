@@ -78,7 +78,7 @@ onMounted(() => {
           Careers
         </h1>
         <p class="text-gray-400 max-w-xl mx-auto mb-10 text-base md:text-lg font-light tracking-wide">
-          Build the next generation of AI and software solutions with the TechHyves team.
+          Build the next generation of AI and software solutions with the ORVEXLIAN team.
         </p>
         <a href="#openings"
           class="btn-primary px-10 py-3.5 uppercase tracking-widest hover:scale-105 transition-all inline-block">

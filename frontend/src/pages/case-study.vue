@@ -76,7 +76,7 @@ onMounted(() => {
           Case Studies
         </h1>
         <p class="text-[var(--text-secondary)] max-w-2xl mx-auto mb-10 text-lg md:text-xl font-light">
-          Real projects. Real impact. See how TechHyves delivers scalable digital solutions across various industries.
+          Real projects. Real impact. See how ORVEXLIAN delivers scalable digital solutions across various industries.
         </p>
         <button type="button" class="btn-primary px-12 py-4 uppercase tracking-widest hover:scale-105 transition-all">
           Explore Projects
