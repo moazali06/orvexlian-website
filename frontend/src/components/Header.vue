@@ -7,11 +7,12 @@ import logoImg from '../assets/img/Logo-white.webp'
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 const activeDropdown = ref(null)
+const mobileActiveDropdown = ref(null)
+let closeTimeout = null
 
 const navLinks = [
   {
     name: 'Services',
-    href: '/services',
     isDropdown: true,
     subServices: [
       { name: 'Software Development', href: '/services/software-development' },
@@ -29,12 +30,47 @@ const navLinks = [
   { name: 'About Us', href: '/about' },
 ]
 
+const openDropdown = (name) => {
+  if (closeTimeout) {
+    clearTimeout(closeTimeout)
+    closeTimeout = null
+  }
+  activeDropdown.value = name
+}
+
+const closeDropdown = () => {
+  if (closeTimeout) clearTimeout(closeTimeout)
+  closeTimeout = setTimeout(() => {
+    activeDropdown.value = null
+  }, 250)
+}
+
+const toggleDesktopDropdown = (name) => {
+  if (closeTimeout) {
+    clearTimeout(closeTimeout)
+    closeTimeout = null
+  }
+  activeDropdown.value = activeDropdown.value === name ? null : name
+}
+
+const toggleMobileDropdown = (name) => {
+  mobileActiveDropdown.value = mobileActiveDropdown.value === name ? null : name
+}
+
+const closeMobileMenu = () => {
+  isMobileMenuOpen.value = false
+  mobileActiveDropdown.value = null
+}
+
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 20
 }
 
 onMounted(() => window.addEventListener('scroll', handleScroll))
-onUnmounted(() => window.removeEventListener('scroll', handleScroll))
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+  if (closeTimeout) clearTimeout(closeTimeout)
+})
 </script>
 
 <template>
@@ -59,31 +95,51 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
         v-for="link in navLinks"
         :key="link.name"
         class="relative"
-        @mouseenter="activeDropdown = link.name"
-        @mouseleave="activeDropdown = null"
+        @mouseenter="link.isDropdown && openDropdown(link.name)"
+        @mouseleave="link.isDropdown && closeDropdown()"
       >
+        <!-- DROPDOWN TRIGGER (NO NAVIGATION) -->
+        <button
+          v-if="link.isDropdown"
+          type="button"
+          class="nav-link transition flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0 text-inherit"
+          @click="toggleDesktopDropdown(link.name)"
+        >
+          {{ link.name }}
+          <span
+            class="text-[10px] transition-transform duration-200"
+            :class="{ 'rotate-180': activeDropdown === link.name }"
+          >
+            ▾
+          </span>
+        </button>
+
+        <!-- NORMAL LINK -->
         <RouterLink
+          v-else
           :to="link.href"
           class="nav-link transition flex items-center gap-1"
         >
           {{ link.name }}
-          <span v-if="link.isDropdown" class="text-[10px]">▾</span>
         </RouterLink>
 
         <!-- DROPDOWN -->
         <transition name="fade">
           <div
             v-if="link.isDropdown && activeDropdown === link.name"
-            class="absolute top-full left-0 mt-3 w-64 rounded-2xl border border-[#8B5CF6]/30 bg-[#0B1020]/95 backdrop-blur-xl shadow-2xl p-3"
+            class="absolute top-full left-0 pt-3 w-64"
           >
-            <RouterLink
-              v-for="sub in link.subServices"
-              :key="sub.name"
-              :to="sub.href"
-              class="dropdown-item block px-4 py-3 rounded-xl text-sm text-gray-400 transition"
-            >
-              {{ sub.name }}
-            </RouterLink>
+            <div class="rounded-2xl border border-[#8B5CF6]/30 bg-[#0B1020]/95 backdrop-blur-xl shadow-2xl p-3">
+              <RouterLink
+                v-for="sub in link.subServices"
+                :key="sub.name"
+                :to="sub.href"
+                class="dropdown-item block px-4 py-3 rounded-xl text-sm text-gray-400 transition"
+                @click="activeDropdown = null"
+              >
+                {{ sub.name }}
+              </RouterLink>
+            </div>
           </div>
         </transition>
       </div>
@@ -100,13 +156,19 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
   <!-- MOBILE HEADER -->
   <div class="mobile-header md:hidden">
-    <!-- LEFT: MENU -->
-    <button type="button" class="icon-btn" @click="isMobileMenuOpen = !isMobileMenuOpen">
-      ☰
+    <!-- LEFT: MENU / CLOSE -->
+    <button
+      type="button"
+      class="icon-btn"
+      :aria-label="isMobileMenuOpen ? 'Close menu' : 'Open menu'"
+      :aria-expanded="isMobileMenuOpen"
+      @click="isMobileMenuOpen = !isMobileMenuOpen"
+    >
+      {{ isMobileMenuOpen ? '✕' : '☰' }}
     </button>
 
     <!-- CENTER: LOGO -->
-    <RouterLink to="/" class="mobile-logo">
+    <RouterLink to="/" class="mobile-logo" @click="closeMobileMenu">
       <img :src="logoImg" alt="ORVEXLIAN Logo" />
     </RouterLink>
 
@@ -114,6 +176,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
     <RouterLink
       to="/#contact"
       class="mobile-cta"
+      @click="closeMobileMenu"
     >
       Get a Quote
     </RouterLink>
@@ -122,29 +185,53 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
   <!-- MOBILE MENU DROPDOWN -->
   <div
     v-if="isMobileMenuOpen"
-    class="md:hidden bg-[#0B1020]/95 backdrop-blur-xl border-t border-white/10 px-6 py-4"
+    class="md:hidden bg-[#0B1020]/95 backdrop-blur-xl border-t border-white/10 px-6 py-4 mt-16 max-h-[calc(100vh-4rem)] overflow-y-auto"
   >
     <div class="flex flex-col gap-4 text-gray-300">
       <div v-for="link in navLinks" :key="link.name">
+        <!-- DROPDOWN TRIGGER (NO NAVIGATION) -->
+        <template v-if="link.isDropdown">
+          <button
+            type="button"
+            class="nav-link w-full flex items-center justify-between py-2 bg-transparent border-0 text-left text-inherit cursor-pointer"
+            @click="toggleMobileDropdown(link.name)"
+          >
+            <span>{{ link.name }}</span>
+            <span
+              class="text-xs transition-transform duration-200"
+              :class="{ 'rotate-180': mobileActiveDropdown === link.name }"
+            >
+              ▾
+            </span>
+          </button>
+
+          <transition name="fade">
+            <div
+              v-if="mobileActiveDropdown === link.name"
+              class="pl-4 border-l border-[#8B5CF6]/30 mt-2"
+            >
+              <RouterLink
+                v-for="sub in link.subServices"
+                :key="sub.name"
+                :to="sub.href"
+                class="dropdown-item block py-2 text-sm text-gray-400"
+                @click="closeMobileMenu"
+              >
+                {{ sub.name }}
+              </RouterLink>
+            </div>
+          </transition>
+        </template>
+
+        <!-- NORMAL LINK -->
         <RouterLink
+          v-else
           :to="link.href"
           class="nav-link block py-2"
-          @click="isMobileMenuOpen = false"
+          @click="closeMobileMenu"
         >
           {{ link.name }}
         </RouterLink>
-
-        <div v-if="link.isDropdown" class="pl-4 border-l border-[#8B5CF6]/30 mt-2">
-          <RouterLink
-            v-for="sub in link.subServices"
-            :key="sub.name"
-            :to="sub.href"
-            class="dropdown-item block py-2 text-sm text-gray-400"
-            @click="isMobileMenuOpen = false"
-          >
-            {{ sub.name }}
-          </RouterLink>
-        </div>
       </div>
     </div>
   </div>
@@ -185,6 +272,21 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
   filter: brightness(1.08);
 }
 
+/* DROPDOWN FADE ANIMATION */
+.fade-enter-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.fade-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
 /* MOBILE HEADER GRID */
 .mobile-header {
   position: fixed;
@@ -209,7 +311,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 .icon-btn {
   justify-self: start;
   color: #FFFFFF;
-  font-size: 22px;
+  font-size: 18px;
+  line-height: 1;
 
   width: 38px;
   height: 38px;
@@ -220,6 +323,8 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  background: transparent;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
