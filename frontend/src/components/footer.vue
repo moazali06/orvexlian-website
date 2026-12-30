@@ -20,13 +20,13 @@ import instagramIcon from '../assets/img/instagram.webp'
             A leading software house delivering innovative and scalable solutions tailored to business needs. Specializing in AI, Web, and Mobile development.
           </p>
           <div class="social-links">
-            <a href="#" class="social-icon" aria-label="Facebook">
+            <a href="https://www.facebook.com/orvexlian/" class="social-icon" aria-label="Facebook">
               <img :src="facebookIcon" alt="Facebook" class="social-icon-img" />
             </a>
-            <a href="#" class="social-icon" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/orvexlian/" class="social-icon" aria-label="LinkedIn">
               <img :src="linkedinIcon" alt="LinkedIn" class="social-icon-img" />
             </a>
-            <a href="#" class="social-icon" aria-label="Instagram">
+            <a href="https://www.instagram.com/orvexlian_soft" class="social-icon" aria-label="Instagram">
               <img :src="instagramIcon" alt="Instagram" class="social-icon-img" />
             </a>
             <a href="#" class="social-icon" aria-label="Youtube">
