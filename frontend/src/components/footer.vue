@@ -109,7 +109,7 @@ import instagramIcon from '../assets/img/instagram.webp'
         <p>&copy; 2026 ORVEXLIAN. All Rights Reserved.</p>
         <div class="bottom-links">
           <RouterLink to="/privacy-policy">Privacy Policy</RouterLink>
-          <RouterLink to="/about">Terms of Service</RouterLink>
+          <RouterLink to="/terms-of-service">Terms of Service</RouterLink>
         </div>
       </div>
     </div>
