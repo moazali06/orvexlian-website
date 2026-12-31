@@ -144,7 +144,7 @@ class CaseStudy(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='draft')
     visibility = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default='case_study')
     
-   pdf = models.FileField(
+    pdf = models.FileField(
         upload_to='case_studies/pdfs/',
         storage=CloudinaryRawPDFStorage(),
         blank=True,
