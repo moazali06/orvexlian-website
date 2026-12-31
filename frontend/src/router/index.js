@@ -1,64 +1,54 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../pages/home.vue'
-import Blogs from '../pages/blog.vue'
-import SingleBlog from '../pages/SingleBlogPost.vue'
-import CaseStudy from '../pages/case-study.vue'
-import Services from '../pages/Services.vue'
-import ServicePage from '../pages/SingleServicePage.vue'
-import CareerPage from '../pages/careers.vue'
-import AboutUS from '../pages/about.vue'
 
 const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView
+    component: () => import('../pages/home.vue')
   },
-   {
+  {
     path: '/blogs',
     name: 'blogs',
-    component: Blogs
+    component: () => import('../pages/blog.vue')
   },
   // {
   //   path: '/singleblog/:slug',
   //   name: 'singleBlog',
-  //   component: SingleBlog,
+  //   component: () => import('../pages/SingleBlogPost.vue'),
   //   props: true
   // },
   {
-  path: '/blog/:slug',
-  name: 'blog-single',
-  component: SingleBlog,
-  props: true
-},
-   {
-    path: '/casestudy',
-    name: 'casestudy',
-    component: CaseStudy
+    path: '/blog/:slug',
+    name: 'blog-single',
+    component: () => import('../pages/SingleBlogPost.vue'),
+    props: true
   },
   {
-  path: '/services',
-  name: 'services',
-  component: Services
-},
-{
-  path: '/services/:slug',
-  name: 'service-detail',
-  component: ServicePage,
-  props: true
-},
+    path: '/casestudy',
+    name: 'casestudy',
+    component: () => import('../pages/case-study.vue')
+  },
+  {
+    path: '/services',
+    name: 'services',
+    component: () => import('../pages/Services.vue')
+  },
+  {
+    path: '/services/:slug',
+    name: 'service-detail',
+    component: () => import('../pages/SingleServicePage.vue'),
+    props: true
+  },
   {
     path: '/career',
     name: 'career',
-    component: CareerPage
+    component: () => import('../pages/careers.vue')
   },
-   {
+  {
     path: '/about',
     name: 'about',
-    component: AboutUS
-  },
- 
-
+    component: () => import('../pages/about.vue')
+  }
 ]
 
 const router = createRouter({
