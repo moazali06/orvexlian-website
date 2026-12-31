@@ -1,5 +1,5 @@
 <script setup>
-import logoImg from '../assets/img/Logo.webp'
+import logoImg from '../assets/img/fav-icon.webp'
 
 defineProps({
   show: { type: Boolean, required: true }
@@ -33,8 +33,8 @@ defineProps({
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 140px;
-  height: 140px;
+  width: 110px;
+  height: 110px;
 }
 
 .ring {
@@ -48,7 +48,7 @@ defineProps({
 }
 
 .preloader-logo {
-  width: 85px;
+  width: 108px;
   height: auto;
   animation: pulse 1.4s ease-in-out infinite;
 }
