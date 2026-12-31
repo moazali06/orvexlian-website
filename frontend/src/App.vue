@@ -2,12 +2,14 @@
 import { RouterView } from 'vue-router'
 import Header from './components/Header.vue' 
 import Footer from './components/footer.vue' 
+import Preloader from './components/Preloader.vue'
 </script>
 
 <template>
   <div class="app-wrapper">
     <main>
     <Header />
+    <Preloader :show="isLoading" />
       <RouterView />
       <Footer />
     </main>
