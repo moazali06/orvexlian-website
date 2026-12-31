@@ -10,6 +10,7 @@ import 'aos/dist/aos.css'
 
 // Component Imports
 import ContactForm from '../components/ContactForm.vue'
+import SkeletonCard from '../components/SkeletonCard.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Navigation, Pagination } from 'swiper/modules'
 
@@ -35,8 +36,9 @@ const stats = ref([
   { target: 10, suffix: '+', label: 'PROFESSIONAL', sub: 'GUIDES', value: 0 }
 ])
 
-// EXPERTS — from API (Cloudinary URLs) with initials fallback
+// EXPERTS — from API (Cloudinary URLs) with initials fallback & skeleton loading
 const experts = ref([])
+const isLoadingExperts = ref(true)
 
 const makeInitialsAvatar = (name = 'Expert') => {
   const initials =
@@ -117,6 +119,7 @@ onMounted(async () => {
   window.scrollTo(0, 0)
   AOS.init({ duration: 800, once: true })
 
+  isLoadingExperts.value = true
   try {
     const res = await API.get('experts/')
     const list = Array.isArray(res.data) ? res.data : res.data?.results || []
@@ -127,6 +130,8 @@ onMounted(async () => {
   } catch (error) {
     console.error('Failed to load experts:', error)
     experts.value = []
+  } finally {
+    isLoadingExperts.value = false
   }
 
   const observer = new IntersectionObserver(
@@ -181,7 +186,14 @@ onMounted(async () => {
       </div>
 
       <div class="why-image-wrapper">
-        <img :src="Team" alt="ORVEXLIAN Team" class="team-img" :class="whyVisible ? 'show' : ''" />
+        <img
+          :src="Team"
+          alt="ORVEXLIAN Team"
+          class="team-img"
+          :class="whyVisible ? 'show' : ''"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       <div class="why-stats">
@@ -233,7 +245,7 @@ onMounted(async () => {
         </div>
 
         <div class="story-image">
-          <img :src="Office" alt="ORVEXLIAN Office" />
+          <img :src="Office" alt="ORVEXLIAN Office" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
@@ -301,7 +313,7 @@ onMounted(async () => {
             <p class="stat-text uppercase tracking-widest">Client <br> Satisfaction</p>
           </div>
 
-          <img :src="Mission" alt="Mission Illustration" class="mission-img" />
+          <img :src="Mission" alt="Mission Illustration" class="mission-img" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
@@ -314,8 +326,12 @@ onMounted(async () => {
           <p class="experts-desc">The brilliant minds driving innovation at ORVEXLIAN.</p>
         </div>
 
+        <div v-if="isLoadingExperts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <SkeletonCard v-for="n in 4" :key="n" variant="expert" />
+        </div>
+
         <swiper
-          v-if="experts.length"
+          v-else-if="experts.length"
           :modules="modules"
           :slides-per-view="1"
           :space-between="30"
@@ -345,6 +361,8 @@ onMounted(async () => {
                   :src="expert.image || makeInitialsAvatar(expert.name)"
                   :alt="expert.name"
                   class="expert-img"
+                  loading="lazy"
+                  decoding="async"
                   @error="(e) => onExpertImgError(e, expert)"
                 />
               </div>
