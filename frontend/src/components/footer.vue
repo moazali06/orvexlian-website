@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import titleLogo from '../assets/img/Title-Logo.webp'
 import facebookIcon from '../assets/img/facebook.webp'
 import linkedinIcon from '../assets/img/linkedin.webp'
@@ -13,24 +14,55 @@ import instagramIcon from '../assets/img/instagram.webp'
       <div class="footer-grid">
         <!-- BRAND INFO -->
         <div class="footer-brand">
-          <a href="/" class="footer-logo-link" aria-label="ORVEXLIAN Home">
-            <img :src="titleLogo" alt="ORVEXLIAN Logo" class="footer-logo-img" />
-          </a>
+          <RouterLink to="/" class="footer-logo-link" aria-label="ORVEXLIAN Home">
+            <img
+              :src="titleLogo"
+              alt="ORVEXLIAN Logo"
+              width="220"
+              height="45"
+              class="footer-logo-img"
+              decoding="async"
+            />
+          </RouterLink>
           <p class="footer-about">
             A leading software house delivering innovative and scalable solutions tailored to business needs. Specializing in AI, Web, and Mobile development.
           </p>
           <div class="social-links">
-            <a href="https://www.facebook.com/orvexlian/" class="social-icon" aria-label="Facebook">
-              <img :src="facebookIcon" alt="Facebook" class="social-icon-img" />
+            <a
+              href="https://www.facebook.com/orvexlian/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              aria-label="Facebook"
+            >
+              <img :src="facebookIcon" alt="Facebook" width="18" height="18" class="social-icon-img" loading="lazy" decoding="async" />
             </a>
-            <a href="https://www.linkedin.com/company/orvexlian/" class="social-icon" aria-label="LinkedIn">
-              <img :src="linkedinIcon" alt="LinkedIn" class="social-icon-img" />
+            <a
+              href="https://www.linkedin.com/company/orvexlian/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              aria-label="LinkedIn"
+            >
+              <img :src="linkedinIcon" alt="LinkedIn" width="18" height="18" class="social-icon-img" loading="lazy" decoding="async" />
             </a>
-            <a href="https://www.instagram.com/orvexlian_soft" class="social-icon" aria-label="Instagram">
-              <img :src="instagramIcon" alt="Instagram" class="social-icon-img" />
+            <a
+              href="https://www.instagram.com/orvexlian_soft"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              aria-label="Instagram"
+            >
+              <img :src="instagramIcon" alt="Instagram" width="18" height="18" class="social-icon-img" loading="lazy" decoding="async" />
             </a>
-            <a href="#" class="social-icon" aria-label="Youtube">
-              <img :src="youtubeIcon" alt="Youtube" class="social-icon-img" />
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon"
+              aria-label="Youtube"
+            >
+              <img :src="youtubeIcon" alt="Youtube" width="18" height="18" class="social-icon-img" loading="lazy" decoding="async" />
             </a>
           </div>
         </div>
@@ -39,20 +71,20 @@ import instagramIcon from '../assets/img/instagram.webp'
         <div class="footer-links">
           <h3 class="footer-heading">Services</h3>
           <ul>
-            <li><a href="#">AI Automation</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Mobile Apps</a></li>
-            <li><a href="#">UI/UX Design</a></li>
+            <li><RouterLink to="/services">AI Automation</RouterLink></li>
+            <li><RouterLink to="/services">Web Development</RouterLink></li>
+            <li><RouterLink to="/services">Mobile Apps</RouterLink></li>
+            <li><RouterLink to="/services">UI/UX Design</RouterLink></li>
           </ul>
         </div>
 
         <div class="footer-links">
           <h3 class="footer-heading">Company</h3>
           <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Our Story</a></li>
-            <li><a href="#">Experts</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><RouterLink to="/about">About Us</RouterLink></li>
+            <li><RouterLink to="/casestudy">Case Studies</RouterLink></li>
+            <li><RouterLink to="/career">Careers</RouterLink></li>
+            <li><RouterLink to="/blogs">Blogs</RouterLink></li>
           </ul>
         </div>
 
@@ -61,7 +93,12 @@ import instagramIcon from '../assets/img/instagram.webp'
           <h3 class="footer-heading">Stay Connected</h3>
           <p class="newsletter-text">Subscribe to get the latest tech insights.</p>
           <div class="newsletter-form">
-            <input type="email" placeholder="Email Address" class="newsletter-input" />
+            <input
+              type="email"
+              placeholder="Email Address"
+              aria-label="Email Address"
+              class="newsletter-input"
+            />
             <button type="button" class="newsletter-btn">Join</button>
           </div>
         </div>
@@ -71,8 +108,8 @@ import instagramIcon from '../assets/img/instagram.webp'
       <div class="footer-bottom">
         <p>&copy; 2026 ORVEXLIAN. All Rights Reserved.</p>
         <div class="bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <RouterLink to="/privacy-policy">Privacy Policy</RouterLink>
+          <RouterLink to="/about">Terms of Service</RouterLink>
         </div>
       </div>
     </div>
@@ -150,12 +187,13 @@ import instagramIcon from '../assets/img/instagram.webp'
 .footer-logo-img {
   height: 45px;
   width: auto;
+  max-width: 220px;
   display: block;
   object-fit: contain;
 }
 
 .footer-about {
-  color: #9ca3af;
+  color: #cbd5e1;
   line-height: 1.7;
   font-size: 14px;
   margin-bottom: 25px;
@@ -190,7 +228,7 @@ import instagramIcon from '../assets/img/instagram.webp'
 }
 
 .footer-links a {
-  color: #9ca3af;
+  color: #cbd5e1;
   text-decoration: none;
   font-size: 14px;
   transition: 0.3s;
@@ -203,7 +241,7 @@ import instagramIcon from '../assets/img/instagram.webp'
 
 /* NEWSLETTER */
 .newsletter-text {
-  color: #9ca3af;
+  color: #cbd5e1;
   font-size: 14px;
   margin-bottom: 15px;
 }
@@ -229,6 +267,10 @@ import instagramIcon from '../assets/img/instagram.webp'
   width: 100%;
   outline: none;
   font-size: 14px;
+}
+
+.newsletter-input::placeholder {
+  color: #94a3b8;
 }
 
 .newsletter-btn {
@@ -285,12 +327,12 @@ import instagramIcon from '../assets/img/instagram.webp'
 
 /* BOTTOM BAR */
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #6b7280;
+  color: #cbd5e1;
   font-size: 13px;
 }
 
@@ -300,7 +342,7 @@ import instagramIcon from '../assets/img/instagram.webp'
 }
 
 .bottom-links a {
-  color: #6b7280;
+  color: #cbd5e1;
   text-decoration: none;
   transition: 0.25s;
 }

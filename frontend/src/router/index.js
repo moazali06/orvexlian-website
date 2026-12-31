@@ -48,7 +48,12 @@ const routes = [
     path: '/about',
     name: 'about',
     component: () => import('../pages/about.vue')
-  }
+  },
+  {
+  path: '/privacy-policy',
+  name: 'PrivacyPolicy',
+  component: () => import('../pages/PrivacyPolicyView.vue'),
+}
 ]
 
 const router = createRouter({
