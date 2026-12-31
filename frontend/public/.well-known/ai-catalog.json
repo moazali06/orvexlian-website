@@ -6,46 +6,72 @@
   "llms_txt": "https://www.orvexlian.com/llms.txt",
   "entries": [
     {
-      "id": "home",
-      "type": "page",
-      "title": "Home",
+      "identifier": "org.orvexlian.home",
+      "displayName": "Home",
+      "mediaType": "text/html",
       "url": "https://www.orvexlian.com/",
-      "description": "Overview of ORVEXLIAN services, case studies, tech stack, and contact form."
+      "description": "Overview of ORVEXLIAN services, case studies, tech stack, and contact form.",
+      "representativeQueries": [
+        "ORVEXLIAN software house Lahore",
+        "custom web and mobile app engineering",
+        "contact ORVEXLIAN"
+      ]
     },
     {
-      "id": "about",
-      "type": "page",
-      "title": "About Us",
+      "identifier": "org.orvexlian.about",
+      "displayName": "About Us",
+      "mediaType": "text/html",
       "url": "https://www.orvexlian.com/about",
-      "description": "Company background, certifications, and global presence."
+      "description": "Company background, certifications, and global presence.",
+      "representativeQueries": [
+        "about ORVEXLIAN",
+        "ORVEXLIAN Lahore team and certifications"
+      ]
     },
     {
-      "id": "services",
-      "type": "page",
-      "title": "Services",
+      "identifier": "org.orvexlian.services",
+      "displayName": "Services",
+      "mediaType": "text/html",
       "url": "https://www.orvexlian.com/services",
-      "description": "Software engineering, web, mobile, UI/UX, and growth services."
+      "description": "Software engineering, web, mobile, UI/UX, and growth services.",
+      "representativeQueries": [
+        "Vue.js and Django development services",
+        "ecommerce and AI automation agency",
+        "UI/UX design services"
+      ]
     },
     {
-      "id": "case-studies",
-      "type": "page",
-      "title": "Case Studies",
+      "identifier": "org.orvexlian.casestudy",
+      "displayName": "Case Studies",
+      "mediaType": "text/html",
       "url": "https://www.orvexlian.com/casestudy",
-      "description": "Client delivery examples and PDF case studies."
+      "description": "Client delivery examples and PDF case studies.",
+      "representativeQueries": [
+        "ORVEXLIAN case studies",
+        "client software delivery portfolio"
+      ]
     },
     {
-      "id": "careers",
-      "type": "page",
-      "title": "Careers",
+      "identifier": "org.orvexlian.career",
+      "displayName": "Careers",
+      "mediaType": "text/html",
       "url": "https://www.orvexlian.com/career",
-      "description": "Open engineering and business roles."
+      "description": "Open engineering and business roles.",
+      "representativeQueries": [
+        "jobs at ORVEXLIAN",
+        "software engineer careers Lahore"
+      ]
     },
     {
-      "id": "blogs",
-      "type": "page",
-      "title": "Blogs",
+      "identifier": "org.orvexlian.blogs",
+      "displayName": "Blogs",
+      "mediaType": "text/html",
       "url": "https://www.orvexlian.com/blogs",
-      "description": "Technical articles and product insights."
+      "description": "Technical articles and product insights.",
+      "representativeQueries": [
+        "ORVEXLIAN technical blog",
+        "engineering articles and guides"
+      ]
     }
   ]
 }
