@@ -21,7 +21,7 @@ onMounted(() => {
     finishLoading()
   } else {
     window.addEventListener('load', finishLoading, { once: true })
-    fallbackTimeout = setTimeout(finishLoading, 2000)
+    fallbackTimeout = setTimeout(finishLoading, 4000)
   }
 })
 
