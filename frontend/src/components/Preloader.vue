@@ -9,7 +9,7 @@ defineProps({
     <div v-if="show" class="preloader">
       <div class="logo-wrap">
         <div class="ring"></div>
-        <img src="../assets/img/Logo-white.webp" alt="ORVEXLIAN" class="preloader-logo" />
+        <img src="../assets/img/Logo.webp" alt="ORVEXLIAN" class="preloader-logo" />
       </div>
     </div>
   </transition>
