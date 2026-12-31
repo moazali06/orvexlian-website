@@ -1,37 +1,46 @@
+import os
+import cloudinary
+import cloudinary.uploader
+from django.conf import settings
+from django.contrib.auth.models import AbstractUser
+from django.core.files.storage import Storage
 from django.db import models
+from django.utils.deconstruct import deconstructible
 from django.utils.text import slugify
 from ckeditor.fields import RichTextField
-from django.contrib.auth.models import AbstractUser
-from django.utils.text import slugify
-from cloudinary_storage.storage import RawMediaCloudinaryStorage
-import cloudinary.uploader
-from django.core.files.storage import Storage
-from django.utils.deconstruct import deconstructible
+
 
 @deconstructible
 class CloudinaryRawPDFStorage(Storage):
     def _configure(self):
-        cfg = getattr(settings, "CLOUDINARY_STORAGE", {})
-        cloudinary.config(
-            cloud_name=cfg.get("CLOUD_NAME") or None,
-            api_key=cfg.get("API_KEY") or None,
-            api_secret=cfg.get("API_SECRET") or None,
-            secure=True,
-        )
+        cfg = getattr(settings, "CLOUDINARY_STORAGE", {}) or {}
+        cloud_name = cfg.get("CLOUD_NAME") or os.getenv("CLOUDINARY_CLOUD_NAME")
+        api_key = cfg.get("API_KEY") or os.getenv("CLOUDINARY_API_KEY")
+        api_secret = cfg.get("API_SECRET") or os.getenv("CLOUDINARY_API_SECRET")
+        cloudinary_url = os.getenv("CLOUDINARY_URL")
+
+        if cloudinary_url:
+            cloudinary.config(cloudinary_url=cloudinary_url, secure=True)
+        elif cloud_name and api_key and api_secret:
+            cloudinary.config(
+                cloud_name=cloud_name,
+                api_key=api_key,
+                api_secret=api_secret,
+                secure=True,
+            )
 
     def _save(self, name, content):
         self._configure()
         if hasattr(content, "seek"):
             content.seek(0)
-        file_obj = getattr(content, "file", content)
-        if hasattr(file_obj, "seek"):
-            file_obj.seek(0)
+        data = content.read()
 
         clean_name = name.replace("\\", "/").lstrip("/")
-        public_id = clean_name.rsplit(".", 1)[0]
+        base_name = clean_name.rsplit(".", 1)[0]
+        public_id = f"{base_name}.pdf" if not base_name.endswith(".pdf") else base_name
 
         res = cloudinary.uploader.upload(
-            file_obj,
+            data,
             public_id=public_id,
             resource_type="raw",
             type="upload",
@@ -47,21 +56,24 @@ class CloudinaryRawPDFStorage(Storage):
     def url(self, name):
         if not name:
             return ""
-        if str(name).startswith(("http://", "https://")):
-            return str(name)
-        return str(name)
+        val = str(name)
+        if val.startswith(("http://", "https://")):
+            return val
+        return val
 
     def exists(self, name):
         return False
 
     def size(self, name):
         return 0
+
+
 class User(AbstractUser):
     email = models.EmailField(unique=True)
 
     def __str__(self):
         return self.username
-    
+
 
 # =========================
 # OUR EXPERT MODEL
@@ -69,7 +81,7 @@ class User(AbstractUser):
 class Expert(models.Model):
     name = models.CharField(max_length=255)
     job_title = models.CharField(max_length=255)
-    image = models.ImageField(upload_to='experts/')
+    image = models.ImageField(upload_to="experts/")
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -98,14 +110,11 @@ class Service(models.Model):
 
 # =========================
 # BLOG CATEGORY MODEL
-# Stores blog categories like:
-# Web Development, SEO, AI, Cloud, etc.
 # =========================
 class BlogCategory(models.Model):
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(unique=True, blank=True)
 
-    # Auto-generate slug from category name
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
@@ -117,32 +126,33 @@ class BlogCategory(models.Model):
 
 # =========================
 # BLOG MODEL
-# Stores blog posts/articles
-# Includes draft + publish workflow
 # =========================
 class Blog(models.Model):
     STATUS_CHOICES = [
-        ('draft', 'Draft'),
-        ('published', 'Published'),
-        ('archived', 'Archived'),
+        ("draft", "Draft"),
+        ("published", "Published"),
+        ("archived", "Archived"),
     ]
 
-    category = models.ForeignKey(BlogCategory,on_delete=models.CASCADE,related_name='blogs')
+    category = models.ForeignKey(
+        BlogCategory,
+        on_delete=models.CASCADE,
+        related_name="blogs",
+    )
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, blank=True)
-    featured_image = models.ImageField(upload_to='blogs/')
+    featured_image = models.ImageField(upload_to="blogs/")
     meta_description = models.TextField()
     keywords = models.TextField(help_text="Comma separated keywords")
-    body =  RichTextField()
+    body = RichTextField()
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
-        default='draft'
+        default="draft",
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    # Auto-generate slug from title
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
@@ -152,25 +162,24 @@ class Blog(models.Model):
         return self.title
 
 
-
-
+# =========================
+# CASE STUDY MODEL
+# =========================
 class CaseStudy(models.Model):
-    # Use constants for choices to avoid "magic strings" in your code
-    STATUS_CHOICES = [('draft', 'Draft'), ('published', 'Published')]
-    VISIBILITY_CHOICES = [('home', 'home'), ('case_study', 'case_study')]
+    STATUS_CHOICES = [("draft", "Draft"), ("published", "Published")]
+    VISIBILITY_CHOICES = [("home", "home"), ("case_study", "case_study")]
 
     company_name = models.CharField(max_length=255)
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, blank=True)
-    image = models.ImageField(upload_to='case_studies/')
-    
-    # Suggestion: Use a TextField or a specialized TaggableManager if you want 
-    # more than just a simple string for tags.
+    image = models.ImageField(upload_to="case_studies/")
     tags = models.CharField(max_length=255, help_text="Separate tags with commas")
-    
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='draft')
-    visibility = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default='case_study')
-    
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="draft")
+    visibility = models.CharField(
+        max_length=20,
+        choices=VISIBILITY_CHOICES,
+        default="case_study",
+    )
     pdf = models.FileField(
         upload_to="case_studies/pdfs/",
         storage=CloudinaryRawPDFStorage(),
@@ -183,7 +192,13 @@ class CaseStudy(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
+            base_slug = slugify(self.title) or "case-study"
+            candidate = base_slug
+            counter = 1
+            while CaseStudy.objects.filter(slug=candidate).exclude(pk=self.pk).exists():
+                counter += 1
+                candidate = f"{base_slug}-{counter}"
+            self.slug = candidate
         super().save(*args, **kwargs)
 
     def __str__(self):
@@ -192,24 +207,23 @@ class CaseStudy(models.Model):
 
 # =========================
 # CAREER MODEL
-# Stores job openings / vacancies
 # =========================
 class Career(models.Model):
     SHIFT_CHOICES = [
-        ('morning', 'Morning'),
-        ('evening', 'Evening'),
-        ('night', 'Night'),
-        ('flexible', 'Flexible'),
+        ("morning", "Morning"),
+        ("evening", "Evening"),
+        ("night", "Night"),
+        ("flexible", "Flexible"),
     ]
 
     JOB_TYPE_CHOICES = [
-        ('onsite', 'Onsite'),
-        ('remote', 'Remote'),
-        ('hybrid', 'Hybrid'),
-        ('full_time', 'Full Time'),
-        ('part_time', 'Part Time'),
-        ('contract', 'Contract'),
-        ('internship', 'Internship'),
+        ("onsite", "Onsite"),
+        ("remote", "Remote"),
+        ("hybrid", "Hybrid"),
+        ("full_time", "Full Time"),
+        ("part_time", "Part Time"),
+        ("contract", "Contract"),
+        ("internship", "Internship"),
     ]
 
     title = models.CharField(max_length=255)
@@ -228,10 +242,13 @@ class Career(models.Model):
 
 # =========================
 # CONTACT INQUIRY MODEL
-# Stores contact us form submissions
 # =========================
 class ContactInquiry(models.Model):
-    service = models.ForeignKey('Service', on_delete=models.CASCADE, related_name='inquiries')
+    service = models.ForeignKey(
+        "Service",
+        on_delete=models.CASCADE,
+        related_name="inquiries",
+    )
     budget = models.CharField(max_length=100)
     full_name = models.CharField(max_length=255)
     email = models.EmailField()
@@ -244,26 +261,27 @@ class ContactInquiry(models.Model):
         return self.full_name
 
 
-
+# =========================
+# JOB APPLICATION MODEL
+# =========================
 class JobApplication(models.Model):
     career = models.ForeignKey(
         Career,
         on_delete=models.CASCADE,
-        related_name='applications'
+        related_name="applications",
     )
-
     name = models.CharField(max_length=255)
     email = models.EmailField()
-    phone = models.CharField(max_length=20)  # ✅ renamed from number
+    phone = models.CharField(max_length=20)
     position = models.CharField(max_length=255)
     linkedin = models.URLField(blank=True, null=True)
     portfolio = models.URLField(blank=True, null=True)
-    cover_letter = models.TextField(blank=True, null=True)  # ✅ added
+    cover_letter = models.TextField(blank=True, null=True)
     resume = models.FileField(
-        upload_to='job_applications/resumes/',
+        upload_to="job_applications/resumes/",
         blank=True,
-        null=True   # 🔥 IMPORTANT FIX
-    )   
+        null=True,
+    )
     applied_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
