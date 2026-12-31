@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-# Block admin/internal API paths if any
-Disallow: /api/
-
-Sitemap: https://orvexlian.com/sitemap.xml
+Sitemap: https://www.orvexlian.com/sitemap.xml

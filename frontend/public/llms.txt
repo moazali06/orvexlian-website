@@ -1,0 +1,6 @@
+# ORVEXLIAN
+> Software House & Digital Solutions in Lahore, Pakistan.
+
+- Website: https://www.orvexlian.com
+- Services: Software Development, Web Development, Mobile App Development, Ecommerce Solutions, Staff Augmentation, Graphic Designing, B2B
+- Routes: /, /about, /services, /casestudy, /career, /blogs
