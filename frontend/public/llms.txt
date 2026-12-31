@@ -2,19 +2,21 @@
 
 > Software house and digital product engineering studio in Lahore, Pakistan.
 
+ORVEXLIAN builds custom web platforms, Vue.js and Django applications, mobile apps, AI workflows, and SEO-driven digital products.
+
 ## Core Services
-- Custom Software Development
-- Web Development (Vue.js, Django, REST APIs)
-- Mobile App Development
-- Ecommerce Solutions
-- Staff Augmentation
-- Graphic Designing & UI/UX
-- B2B Digital Solutions
+- [Custom Software Development](https://www.orvexlian.com/services)
+- [Web Development (Vue.js, Django, REST APIs)](https://www.orvexlian.com/services)
+- [Mobile App Development](https://www.orvexlian.com/services)
+- [Ecommerce Solutions](https://www.orvexlian.com/services)
+- [Staff Augmentation](https://www.orvexlian.com/career)
+- [Graphic Designing & UI/UX](https://www.orvexlian.com/services)
+- [B2B Digital Solutions](https://www.orvexlian.com/services)
 
 ## Key Pages
-- Home: https://www.orvexlian.com/
-- About: https://www.orvexlian.com/about
-- Services: https://www.orvexlian.com/services
-- Case Studies: https://www.orvexlian.com/casestudy
-- Careers: https://www.orvexlian.com/career
-- Blogs: https://www.orvexlian.com/blogs
+- [Home](https://www.orvexlian.com/)
+- [About](https://www.orvexlian.com/about)
+- [Services](https://www.orvexlian.com/services)
+- [Case Studies](https://www.orvexlian.com/casestudy)
+- [Careers](https://www.orvexlian.com/career)
+- [Blogs](https://www.orvexlian.com/blogs)
