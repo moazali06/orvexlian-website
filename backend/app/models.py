@@ -10,27 +10,52 @@ from django.utils.deconstruct import deconstructible
 
 @deconstructible
 class CloudinaryRawPDFStorage(Storage):
+    def _configure(self):
+        cfg = getattr(settings, "CLOUDINARY_STORAGE", {})
+        cloudinary.config(
+            cloud_name=cfg.get("CLOUD_NAME") or None,
+            api_key=cfg.get("API_KEY") or None,
+            api_secret=cfg.get("API_SECRET") or None,
+            secure=True,
+        )
+
     def _save(self, name, content):
-        content.seek(0)
-        public_id = name.rsplit('.', 1)[0]
+        self._configure()
+        if hasattr(content, "seek"):
+            content.seek(0)
+        file_obj = getattr(content, "file", content)
+        if hasattr(file_obj, "seek"):
+            file_obj.seek(0)
+
+        clean_name = name.replace("\\", "/").lstrip("/")
+        public_id = clean_name.rsplit(".", 1)[0]
+
         res = cloudinary.uploader.upload(
-            content,
+            file_obj,
             public_id=public_id,
-            resource_type='raw',
+            resource_type="raw",
+            type="upload",
             overwrite=True,
             use_filename=False,
+            unique_filename=False,
         )
-        return res['secure_url']
+        return res["secure_url"]
+
     def delete(self, name):
-        # Optional: cleanup raw asset if needed, never crash admin save
         return None
+
     def url(self, name):
-        if name.startswith(('http://', 'https://')):
-            return name
-        return name
+        if not name:
+            return ""
+        if str(name).startswith(("http://", "https://")):
+            return str(name)
+        return str(name)
 
     def exists(self, name):
         return False
+
+    def size(self, name):
+        return 0
 class User(AbstractUser):
     email = models.EmailField(unique=True)
 
@@ -147,8 +172,9 @@ class CaseStudy(models.Model):
     visibility = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default='case_study')
     
     pdf = models.FileField(
-        upload_to='case_studies/pdfs/',
+        upload_to="case_studies/pdfs/",
         storage=CloudinaryRawPDFStorage(),
+        max_length=500,
         blank=True,
         null=True,
     )
