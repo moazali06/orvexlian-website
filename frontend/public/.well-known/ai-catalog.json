@@ -6,8 +6,9 @@
   "llms_txt": "https://www.orvexlian.com/llms.txt",
   "entries": [
     {
-      "identifier": "org.orvexlian.home",
+      "identifier": "urn:air:orvexlian:home:page",
       "displayName": "Home",
+      "type": "text/html",
       "mediaType": "text/html",
       "url": "https://www.orvexlian.com/",
       "description": "Overview of ORVEXLIAN services, case studies, tech stack, and contact form.",
@@ -18,8 +19,9 @@
       ]
     },
     {
-      "identifier": "org.orvexlian.about",
+      "identifier": "urn:air:orvexlian:about:page",
       "displayName": "About Us",
+      "type": "text/html",
       "mediaType": "text/html",
       "url": "https://www.orvexlian.com/about",
       "description": "Company background, certifications, and global presence.",
@@ -29,8 +31,9 @@
       ]
     },
     {
-      "identifier": "org.orvexlian.services",
+      "identifier": "urn:air:orvexlian:services:page",
       "displayName": "Services",
+      "type": "text/html",
       "mediaType": "text/html",
       "url": "https://www.orvexlian.com/services",
       "description": "Software engineering, web, mobile, UI/UX, and growth services.",
@@ -41,8 +44,9 @@
       ]
     },
     {
-      "identifier": "org.orvexlian.casestudy",
+      "identifier": "urn:air:orvexlian:casestudy:page",
       "displayName": "Case Studies",
+      "type": "text/html",
       "mediaType": "text/html",
       "url": "https://www.orvexlian.com/casestudy",
       "description": "Client delivery examples and PDF case studies.",
@@ -52,8 +56,9 @@
       ]
     },
     {
-      "identifier": "org.orvexlian.career",
+      "identifier": "urn:air:orvexlian:career:page",
       "displayName": "Careers",
+      "type": "text/html",
       "mediaType": "text/html",
       "url": "https://www.orvexlian.com/career",
       "description": "Open engineering and business roles.",
@@ -63,8 +68,9 @@
       ]
     },
     {
-      "identifier": "org.orvexlian.blogs",
+      "identifier": "urn:air:orvexlian:blogs:page",
       "displayName": "Blogs",
+      "type": "text/html",
       "mediaType": "text/html",
       "url": "https://www.orvexlian.com/blogs",
       "description": "Technical articles and product insights.",
