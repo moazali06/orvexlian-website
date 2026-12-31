@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 
 import API from '../services/api'
@@ -25,12 +25,17 @@ defineProps({
 const router = useRouter()
 
 const caseStudies = ref([])
+const isLoadingCases = ref(true)
+const activeIntervals = []
+
 const fetchCaseStudies = async () => {
   try {
     const res = await API.get('case-studies/?visibility=home')
     caseStudies.value = Array.isArray(res.data) ? res.data : res.data?.results || []
   } catch (error) {
     console.error('Home API Error:', error)
+  } finally {
+    isLoadingCases.value = false
   }
 }
 
@@ -51,10 +56,11 @@ const activeTech = ref(techKeys[0])
 const currentStack = computed(() => techStackData[activeTech.value])
 
 const services = data.filter(item => item.type === 'service')
-const experienceCount = ref(0)
+const experienceCount = ref(10)
 const featureVisible = ref(false)
 const geoVisible = ref(false)
 const whyVisible = ref(false)
+const statsAnimated = ref(false)
 
 const sectionRef = ref(null)
 const geoRef = ref(null)
@@ -68,16 +74,16 @@ const logos = [
 ]
 
 const stats = ref([
-  { target: 10, suffix: '+', label: 'YEARS OF', sub: 'EXPERIENCE', value: 0 },
-  { target: 215, suffix: '+', label: 'SATISFIED', sub: 'CLIENTS', value: 0 },
-  { target: 11, suffix: '+', label: 'CHOICE OF', sub: 'SERVICES', value: 0 },
-  { target: 10, suffix: '+', label: 'PROFESSIONAL', sub: 'GUIDES', value: 0 }
+  { target: 10, suffix: '+', label: 'YEARS OF', sub: 'EXPERIENCE', value: 10 },
+  { target: 215, suffix: '+', label: 'SATISFIED', sub: 'CLIENTS', value: 215 },
+  { target: 11, suffix: '+', label: 'CHOICE OF', sub: 'SERVICES', value: 11 },
+  { target: 10, suffix: '+', label: 'PROFESSIONAL', sub: 'GUIDES', value: 10 }
 ])
 
 const animateExperience = () => {
   let start = 0
   const target = 10
-  const duration = 2000
+  const duration = 1200
   const stepTime = 40
   const increment = target / (duration / stepTime)
 
@@ -90,13 +96,17 @@ const animateExperience = () => {
       experienceCount.value = Math.floor(start)
     }
   }, stepTime)
+  activeIntervals.push(counter)
 }
 
 const animateCounter = () => {
+  if (statsAnimated.value) return
+  statsAnimated.value = true
+
   stats.value.forEach(stat => {
     let start = 0
-    const duration = 1200
-    const stepTime = 20
+    const duration = 1000
+    const stepTime = 25
     const increment = stat.target / (duration / stepTime)
 
     const counter = setInterval(() => {
@@ -108,6 +118,7 @@ const animateCounter = () => {
         stat.value = Math.floor(start)
       }
     }, stepTime)
+    activeIntervals.push(counter)
   })
 }
 
@@ -121,18 +132,20 @@ const scrollToContact = () => {
   if (el) el.scrollIntoView({ behavior: 'smooth' })
 }
 
+let observers = []
+
 onMounted(() => {
   fetchCaseStudies()
   animateExperience()
 
   const featureObserver = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting) featureVisible.value = true
-  }, { threshold: 0.25 })
+  }, { threshold: 0.15 })
   if (sectionRef.value) featureObserver.observe(sectionRef.value)
 
   const geoObserver = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting) geoVisible.value = true
-  }, { threshold: 0.2 })
+  }, { threshold: 0.15 })
   if (geoRef.value) geoObserver.observe(geoRef.value)
 
   const whyObserver = new IntersectionObserver((entries) => {
@@ -140,8 +153,15 @@ onMounted(() => {
       whyVisible.value = true
       animateCounter()
     }
-  }, { threshold: 0.25 })
+  }, { threshold: 0.15 })
   if (whyRef.value) whyObserver.observe(whyRef.value)
+
+  observers = [featureObserver, geoObserver, whyObserver]
+})
+
+onUnmounted(() => {
+  activeIntervals.forEach(id => clearInterval(id))
+  observers.forEach(obs => obs.disconnect())
 })
 </script>
 
@@ -158,6 +178,7 @@ onMounted(() => {
         alt="ORVEXLIAN digital product showcase on laptop"
         width="500"
         height="340"
+        loading="eager"
         fetchpriority="high"
         decoding="async"
       />
@@ -231,7 +252,7 @@ onMounted(() => {
       <div class="logo-slider">
         <div v-for="n in 2" :key="n" class="logo-track">
           <div v-for="(logo, index) in logos" :key="`${n}-${index}`" class="logo-item">
-            <img :src="logo.src" :alt="logo.alt" width="260" height="80" loading="lazy" decoding="async" />
+            <img :src="logo.src" :alt="logo.alt" width="260" height="80" decoding="async" />
           </div>
         </div>
       </div>
@@ -326,7 +347,7 @@ onMounted(() => {
         v-for="(stat, i) in stats"
         :key="i"
         class="stat-box hive-card-float"
-        :style="{ transitionDelay: (300 + i * 150) + 'ms' }"
+        :style="{ transitionDelay: (150 + i * 100) + 'ms' }"
         :class="whyVisible ? 'show' : ''"
       >
         <div class="corner-t-l"></div>
@@ -347,7 +368,19 @@ onMounted(() => {
   <section class="case-section">
     <h2 class="case-title">Case Studies</h2>
 
-    <div class="case-grid">
+    <!-- Skeleton placeholders match final card height to prevent CLS -->
+    <div v-if="isLoadingCases" class="case-grid" aria-hidden="true">
+      <div v-for="n in 3" :key="n" class="case-card case-skeleton">
+        <div class="case-img animate-pulse bg-slate-800"></div>
+        <div class="case-content space-y-3">
+          <div class="h-6 w-2/3 rounded bg-slate-800"></div>
+          <div class="h-10 w-full rounded bg-slate-800"></div>
+          <div class="h-8 w-28 rounded bg-slate-800"></div>
+        </div>
+      </div>
+    </div>
+
+    <div v-else class="case-grid">
       <div
         v-for="project in displayedProjects"
         :key="project.title"
@@ -528,7 +561,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-/* Keep your existing scoped styles from home.vue unchanged */
 section { padding-left: 1rem; padding-right: 1rem; }
 .hero-section, .feature-section, .cert-section, .geo-section, .services-section,
 .why-section, .case-section, .tech-section, .approach-section, .testimonials-section {
@@ -550,12 +582,12 @@ section { padding-left: 1rem; padding-right: 1rem; }
 }
 .hero-section {
   background: linear-gradient(to bottom, var(--bg), rgba(15, 23, 42, 0.95));
-  position: relative; min-height: 100vh; padding-top: var(--space-7);
+  position: relative; min-height: 100svh; padding-top: var(--space-7);
   display: flex; flex-direction: column; align-items: center; overflow: hidden;
 }
 .hero-title { font-size: var(--text-5xl); font-weight: var(--bold); text-align: center; letter-spacing: -1px; }
-.hero-image { margin-top: var(--space-3); position: relative; max-width: 500px; width: 100%; }
-.hero-image img { width: 100%; height: auto; border-radius: 12px; }
+.hero-image { margin-top: var(--space-3); position: relative; max-width: 500px; width: 100%; aspect-ratio: 500 / 340; }
+.hero-image img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
 .hero-glow {
   position: absolute; inset: -20px;
   background: radial-gradient(circle, rgba(34, 211, 238, 0.28) 0%, rgba(139, 92, 246, 0.28) 55%, transparent 75%);
@@ -577,37 +609,30 @@ section { padding-left: 1rem; padding-right: 1rem; }
 .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .info-card {
   width: 320px; padding: var(--space-6); background: var(--surface);
-  border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 14px; transition: all 1s ease;
+  border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 14px; transition: opacity 0.6s ease;
 }
 .info-card:hover { border-color: #22D3EE; }
 .desc { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-5); line-height: 1.6; }
 .heading-wrapper { flex: 1; overflow: hidden; }
-.feature-title { font-size: clamp(3rem, 8vw, 9rem); font-weight: var(--bold); letter-spacing: -2px; white-space: nowrap; transition: all 1s ease; }
-.hide-left { opacity: 0; transform: translateX(-80px); }
-.show-left { opacity: 1; transform: translateX(0); }
-.hide-right { opacity: 0; transform: translateX(100%); }
-.show-right { opacity: 1; transform: translateX(0); }
+.feature-title { font-size: clamp(3rem, 8vw, 9rem); font-weight: var(--bold); letter-spacing: -2px; white-space: nowrap; transition: opacity 0.6s ease; }
+.hide-left, .hide-right { opacity: 0.92; }
+.show-left, .show-right { opacity: 1; }
 .cert-section { width: 100%; padding: var(--space-9) 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: var(--space-7); overflow: hidden; }
 .cert-title { font-size: var(--text-2xl); font-weight: var(--bold); letter-spacing: -1px; text-transform: uppercase; }
 .slider-wrapper { width: 100%; position: relative; overflow: hidden; }
 .logo-slider { display: flex; width: max-content; animation: scroll 25s linear infinite; }
 .logo-track { display: flex; }
 .logo-item { width: 280px; display: flex; justify-content: center; align-items: center; padding: 0 var(--space-5); }
-.logo-item img { width: 260px; height: auto; object-fit: contain; filter: grayscale(100%) brightness(1.5); opacity: 0.6; transition: 0.3s ease; }
+.logo-item img { width: 260px; height: 80px; object-fit: contain; filter: grayscale(100%) brightness(1.5); opacity: 0.6; transition: 0.3s ease; }
 .logo-item img:hover { filter: none; opacity: 1; }
 .geo-section { width: 100%; padding: var(--space-9) 0; background: var(--bg); display: flex; justify-content: center; overflow: hidden; }
-.geo-container { width: 100%; max-width: 1200px; padding: var(--space-7); display: flex; align-items: center; gap: var(--space-8); opacity: 0; transform: translateY(40px); transition: all 0.8s ease; border: 1px solid rgba(139, 92, 246, 0.28); border-radius: 24px; }
-.geo-container.show { opacity: 1; transform: translateY(0); }
-.geo-map { flex: 1; opacity: 0; transform: scale(0.95); transition: 1s ease; }
-.geo-map img { width: 100%; height: auto; opacity: 0.85; }
-.geo-map.fade-in { opacity: 1; transform: scale(1); }
+.geo-container { width: 100%; max-width: 1200px; padding: var(--space-7); display: flex; align-items: center; gap: var(--space-8); transition: opacity 0.6s ease; border: 1px solid rgba(139, 92, 246, 0.28); border-radius: 24px; }
+.geo-map { flex: 1; aspect-ratio: 560 / 360; }
+.geo-map img { width: 100%; height: 100%; object-fit: contain; opacity: 0.85; }
 .geo-content { flex: 1; }
-.geo-title { font-size: clamp(2rem, 5vw, 4rem); font-weight: var(--bold); color: var(--text-primary); line-height: 1.2; opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
-.geo-title.slide-up { opacity: 1; transform: translateY(0); }
-.geo-text { margin-top: var(--space-5); font-size: var(--text-base); color: var(--text-secondary); line-height: 1.7; opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
-.geo-text.delay-1 { transition-delay: 0.2s; }
-.geo-tag { margin-top: var(--space-6); display: flex; align-items: center; gap: var(--space-3); opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
-.geo-tag.delay-2 { transition-delay: 0.4s; }
+.geo-title { font-size: clamp(2rem, 5vw, 4rem); font-weight: var(--bold); color: var(--text-primary); line-height: 1.2; }
+.geo-text { margin-top: var(--space-5); font-size: var(--text-base); color: var(--text-secondary); line-height: 1.7; }
+.geo-tag { margin-top: var(--space-6); display: flex; align-items: center; gap: var(--space-3); }
 .geo-tag .line { width: 50px; height: 2px; background: var(--brand-gradient); }
 .services-section { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; padding: 6rem 2rem; max-width: 1200px; margin: auto; }
 .sticky-box { position: sticky; top: 6rem; }
@@ -620,28 +645,26 @@ section { padding-left: 1rem; padding-right: 1rem; }
 .service-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
 .service-image:hover img { transform: scale(1.05); }
 .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(2, 6, 23, 0.72), transparent); }
-.why-section { width: 100%; padding: var(--space-1) 0; display: flex; flex-direction: column; align-items: center; gap: 0; overflow: hidden; }
-.why-header { text-align: center; max-width: 600px; opacity: 0; margin-bottom: var(--space-6); transform: translateY(-40px); transition: 0.8s ease; }
-.why-header.show { opacity: 1; transform: translateY(0); }
+.why-section { width: 100%; padding: var(--space-6) 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); overflow: hidden; }
+.why-header { text-align: center; max-width: 600px; margin-bottom: var(--space-4); }
 .why-title { font-size: var(--text-3xl); font-weight: var(--bold); }
 .why-desc { margin-top: var(--space-3); color: var(--text-secondary); font-size: var(--text-md); }
-.why-image-wrapper { width: 100%; margin-bottom: -60px; max-width: 1000px; aspect-ratio: 16/9; }
-.team-img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translateY(40px) scale(1.1); transition: 1s ease; mix-blend-mode: screen; }
-.team-img.show { opacity: 1; transform: translateY(0) scale(1.05); }
-.why-stats { width: 100%; max-width: 1000px; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin-top: -40px; }
-.stat-box { padding: var(--space-5); display: flex; align-items: center; gap: var(--space-3); opacity: 0; transform: translateY(40px); transition: 0.6s ease; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 16px; }
-.stat-box.show { opacity: 1; transform: translateY(0); }
+.why-image-wrapper { width: 100%; max-width: 1000px; aspect-ratio: 16/9; }
+.team-img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; }
+.why-stats { width: 100%; max-width: 1000px; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.stat-box { padding: var(--space-5); display: flex; align-items: center; gap: var(--space-3); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 16px; }
 .stat-number { font-size: var(--text-2xl); font-weight: var(--bold); color: #22D3EE; }
 .stat-text { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.4; }
 .stat-text span { color: var(--text-muted); }
 .case-section { padding: 6rem 2rem; background: var(--bg); text-align: center; }
 .case-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 4rem; }
-.case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: auto; }
+.case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: auto; min-height: 360px; }
 .case-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.35s ease; }
-.case-card:hover { transform: translateY(-10px); border-color: #8B5CF6; box-shadow: var(--brand-glow); }
+.case-skeleton { pointer-events: none; min-height: 350px; }
+.case-card:hover { transform: translateY(-6px); border-color: #8B5CF6; box-shadow: var(--brand-glow); }
 .case-img { height: 200px; overflow: hidden; }
 .case-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
-.case-card:hover img { transform: scale(1.1); }
+.case-card:hover img { transform: scale(1.06); }
 .case-content { padding: 1.5rem; text-align: left; }
 .case-content h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .case-content p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
@@ -685,7 +708,7 @@ section { padding-left: 1rem; padding-right: 1rem; }
 .name-role { display: flex; flex-direction: column; gap: 4px; }
 .name { color: #FFFFFF; font-weight: 800; font-size: 0.95rem; line-height: 1; }
 .role { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); line-height: 1; }
-.highlight { background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.24)); border: 1px solid rgba(139, 92, 246, 0.7); box-shadow: var(--brand-glow); transform: scale(1.05); }
+.highlight { background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.24)); border: 1px solid rgba(139, 92, 246, 0.7); box-shadow: var(--brand-glow); }
 @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 @media (max-width: 1024px) {
   .hero-cards { position: static; margin-top: var(--space-6); align-items: center; }
