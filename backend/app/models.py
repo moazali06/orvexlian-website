@@ -3,6 +3,7 @@ from django.utils.text import slugify
 from ckeditor.fields import RichTextField
 from django.contrib.auth.models import AbstractUser
 from django.utils.text import slugify
+from cloudinary_storage.storage import RawMediaCloudinaryStorage
 
 
 class User(AbstractUser):
@@ -120,7 +121,12 @@ class CaseStudy(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='draft')
     visibility = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default='case_study')
     
-    pdf = models.FileField(upload_to='case_studies/pdfs/', null=True, blank=True)
+   pdf = models.FileField(
+    upload_to="case_studies/pdfs/",
+    storage=RawMediaCloudinaryStorage(),
+    blank=True,
+    null=True,
+)
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

@@ -34,7 +34,7 @@ const projects = computed(() =>
     title: item.title,
     desc: item.description,
     img: item.image,
-    pdfUrl: item.pdf,
+    pdfUrl: item.pdf_url || item.pdf,
     tags: item.tags ? item.tags.split(',') : []
   }))
 )
@@ -50,7 +50,8 @@ const displayedProjects = computed(() =>
 // OPEN PDF
 // -------------------------
 const openPDF = (url) => {
-  if (url) window.open(url, '_blank')
+  if (!url) return
+  window.open(url, '_blank', 'noopener,noreferrer')
 }
 
 // -------------------------

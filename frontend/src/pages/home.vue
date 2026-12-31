@@ -44,7 +44,7 @@ const projects = computed(() =>
     title: item.title,
     desc: item.description,
     img: item.image,
-    pdfUrl: item.pdf,
+    pdfUrl: item.pdf_url || item.pdf,
     tags: item.tags ? item.tags.split(',').map(t => t.trim()).filter(Boolean) : []
   }))
 )
@@ -123,7 +123,8 @@ const animateCounter = () => {
 }
 
 const openPDF = (url) => {
-  if (url) window.open(url, '_blank', 'noopener,noreferrer')
+  if (!url) return
+  window.open(url, '_blank', 'noopener,noreferrer')
 }
 
 const goToAll = () => router.push('/casestudy')

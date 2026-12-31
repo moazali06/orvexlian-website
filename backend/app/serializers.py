@@ -38,10 +38,20 @@ class BlogSerializer(serializers.ModelSerializer):
 
 
 class CaseStudySerializer(serializers.ModelSerializer):
+    pdf_url = serializers.SerializerMethodField()
+
     class Meta:
         model = CaseStudy
         fields = '__all__'
 
+    def get_pdf_url(self, obj):
+        if not obj.pdf:
+            return None
+        url = obj.pdf.url
+        if url.startswith(('http://', 'https://')):
+            return url
+        request = self.context.get('request')
+        return request.build_absolute_uri(url) if request else url
 
 class CareerSerializer(serializers.ModelSerializer):
     class Meta:
