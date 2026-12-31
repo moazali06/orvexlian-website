@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "name": "ORVEXLIAN",
+  "description": "Software house and digital solutions studio in Lahore, Pakistan.",
+  "url": "https://www.orvexlian.com",
+  "llms_txt": "https://www.orvexlian.com/llms.txt",
+  "resources": [
+    { "type": "page", "title": "Home", "url": "https://www.orvexlian.com/" },
+    { "type": "page", "title": "About Us", "url": "https://www.orvexlian.com/about" },
+    { "type": "page", "title": "Services", "url": "https://www.orvexlian.com/services" },
+    { "type": "page", "title": "Case Studies", "url": "https://www.orvexlian.com/casestudy" },
+    { "type": "page", "title": "Careers", "url": "https://www.orvexlian.com/career" },
+    { "type": "page", "title": "Blogs", "url": "https://www.orvexlian.com/blogs" }
+  ]
+}
