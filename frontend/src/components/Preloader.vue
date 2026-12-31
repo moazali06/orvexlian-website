@@ -1,4 +1,6 @@
 <script setup>
+import logoImg from '../assets/img/Logo.webp'
+
 defineProps({
   show: { type: Boolean, required: true }
 })
@@ -9,7 +11,7 @@ defineProps({
     <div v-if="show" class="preloader">
       <div class="logo-wrap">
         <div class="ring"></div>
-        <img src="../assets/img/Logo.webp" alt="ORVEXLIAN" class="preloader-logo" />
+        <img :src="logoImg" alt="ORVEXLIAN" class="preloader-logo" />
       </div>
     </div>
   </transition>
@@ -19,7 +21,7 @@ defineProps({
 .preloader {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 99999;
   background: #0B1020;
   display: flex;
   align-items: center;
