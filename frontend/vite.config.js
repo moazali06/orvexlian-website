@@ -1,21 +1,23 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [vue()],
-  server: {
-    host: true,   // THIS is the key fix
-    port: 5173
-  },
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['vue', 'vue-router'],
-          swiper: ['swiper']
-        }
-      }
-    }
-  }
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+
+          if (id.includes('vue-router') || id.includes('/vue/')) {
+            return 'vue-vendor'
+          }
+          if (id.includes('lucide-vue-next') || id.includes('axios')) {
+            return 'ui-vendor'
+          }
+          return 'vendor'
+        },
+      },
+    },
+  },
 })
