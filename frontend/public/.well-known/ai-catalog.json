@@ -1,41 +1,47 @@
 {
-  "schema_version": "1.0",
+  "specVersion": "1.0",
   "name": "ORVEXLIAN",
   "description": "Software house and digital solutions studio in Lahore, Pakistan.",
   "url": "https://www.orvexlian.com",
   "llms_txt": "https://www.orvexlian.com/llms.txt",
-  "resources": [
+  "entries": [
     {
+      "id": "home",
       "type": "page",
       "title": "Home",
       "url": "https://www.orvexlian.com/",
       "description": "Overview of ORVEXLIAN services, case studies, tech stack, and contact form."
     },
     {
+      "id": "about",
       "type": "page",
       "title": "About Us",
       "url": "https://www.orvexlian.com/about",
       "description": "Company background, certifications, and global presence."
     },
     {
+      "id": "services",
       "type": "page",
       "title": "Services",
       "url": "https://www.orvexlian.com/services",
       "description": "Software engineering, web, mobile, UI/UX, and growth services."
     },
     {
+      "id": "case-studies",
       "type": "page",
       "title": "Case Studies",
       "url": "https://www.orvexlian.com/casestudy",
       "description": "Client delivery examples and PDF case studies."
     },
     {
+      "id": "careers",
       "type": "page",
       "title": "Careers",
       "url": "https://www.orvexlian.com/career",
       "description": "Open engineering and business roles."
     },
     {
+      "id": "blogs",
       "type": "page",
       "title": "Blogs",
       "url": "https://www.orvexlian.com/blogs",
