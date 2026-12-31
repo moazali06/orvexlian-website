@@ -33,8 +33,8 @@ defineProps({
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 110px;
-  height: 110px;
+  width: 120px;
+  height: 120px;
 }
 
 .ring {
