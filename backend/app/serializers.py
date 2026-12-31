@@ -3,7 +3,7 @@ from rest_framework import serializers
 from .models import *
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
-
+from django.conf import settings
 
 class ExpertSerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
@@ -47,10 +47,20 @@ class CaseStudySerializer(serializers.ModelSerializer):
     def get_pdf_url(self, obj):
         if not obj.pdf:
             return None
-        url = obj.pdf.url
-        if url.startswith(('http://', 'https://')):
-            return url
+        raw_val = str(obj.pdf.name if hasattr(obj.pdf, 'name') else obj.pdf).strip()
+        if raw_val.startswith(('http://', 'https://')):
+            return raw_val.replace('/image/upload/', '/raw/upload/', 1)
+
+        cloud_name = (
+            getattr(settings, 'CLOUDINARY_STORAGE', {}).get('CLOUD_NAME')
+            or getattr(settings, 'CLOUDINARY_CLOUD_NAME', '')
+        )
+        clean_path = raw_val.lstrip('/')
+        if cloud_name:
+            return f'https://res.cloudinary.com/{cloud_name}/raw/upload/{clean_path}'
+
         request = self.context.get('request')
+        url = obj.pdf.url
         return request.build_absolute_uri(url) if request else url
 
 class CareerSerializer(serializers.ModelSerializer):

@@ -124,7 +124,9 @@ const animateCounter = () => {
 
 const openPDF = (url) => {
   if (!url) return
-  window.open(url, '_blank', 'noopener,noreferrer')
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
 }
 
 const goToAll = () => router.push('/casestudy')
