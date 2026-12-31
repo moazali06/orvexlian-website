@@ -4,8 +4,31 @@ from ckeditor.fields import RichTextField
 from django.contrib.auth.models import AbstractUser
 from django.utils.text import slugify
 from cloudinary_storage.storage import RawMediaCloudinaryStorage
+import cloudinary.uploader
+from django.core.files.storage import Storage
+from django.utils.deconstruct import deconstructible
 
+@deconstructible
+class CloudinaryRawPDFStorage(Storage):
+    def _save(self, name, content):
+        content.seek(0)
+        public_id = name.rsplit('.', 1)[0]
+        res = cloudinary.uploader.upload(
+            content,
+            public_id=public_id,
+            resource_type='raw',
+            overwrite=True,
+            use_filename=False,
+        )
+        return res['secure_url']
 
+    def url(self, name):
+        if name.startswith(('http://', 'https://')):
+            return name
+        return name
+
+    def exists(self, name):
+        return False
 class User(AbstractUser):
     email = models.EmailField(unique=True)
 
@@ -122,11 +145,11 @@ class CaseStudy(models.Model):
     visibility = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default='case_study')
     
    pdf = models.FileField(
-    upload_to="case_studies/pdfs/",
-    storage=RawMediaCloudinaryStorage(),
-    blank=True,
-    null=True,
-)
+        upload_to='case_studies/pdfs/',
+        storage=CloudinaryRawPDFStorage(),
+        blank=True,
+        null=True,
+    )
     description = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
