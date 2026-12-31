@@ -21,7 +21,9 @@ class CloudinaryRawPDFStorage(Storage):
             use_filename=False,
         )
         return res['secure_url']
-
+    def delete(self, name):
+        # Optional: cleanup raw asset if needed, never crash admin save
+        return None
     def url(self, name):
         if name.startswith(('http://', 'https://')):
             return name
