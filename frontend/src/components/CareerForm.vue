@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
 import API from '../services/api'
 
 const props = defineProps({
@@ -20,67 +20,128 @@ const formData = ref({
   resume: null
 })
 
+const isSubmitting = ref(false)
 const popup = reactive({ show: false, success: false, message: '' })
 
-onMounted(() => {
+const syncPosition = () => {
   if (props.selectedJob) {
     formData.value.position = props.selectedJob
   }
-})
+}
+
+onMounted(syncPosition)
+watch(() => props.selectedJob, syncPosition)
 
 const handleFileUpload = (e) => {
-  formData.value.resume = e.target.files[0]
+  const file = e.target.files?.[0] || null
+  formData.value.resume = file
 }
 
 const showPopup = (success, message) => {
   popup.show = true
   popup.success = success
   popup.message = message
-  setTimeout(() => { popup.show = false }, 4000)
+  setTimeout(() => {
+    popup.show = false
+  }, 4500)
+}
+
+const extractErrorMessage = (data) => {
+  if (!data) return 'Something went wrong. Please try again.'
+  if (typeof data === 'string') return data
+  if (data.detail) return String(data.detail)
+
+  const parts = []
+  for (const [field, value] of Object.entries(data)) {
+    if (Array.isArray(value)) {
+      parts.push(`${field}: ${value.join(', ')}`)
+    } else if (value) {
+      parts.push(`${field}: ${String(value)}`)
+    }
+  }
+  return parts.length ? parts.join(' | ') : 'Please check your details and try again.'
 }
 
 const handleSubmit = async () => {
-  // ✅ Manual CV required check
+  if (isSubmitting.value) return
+
+  if (!props.careerId) {
+    showPopup(false, 'Missing job reference. Please close and reopen this form.')
+    return
+  }
+
+  const name = formData.value.name.trim()
+  const email = formData.value.email.trim()
+  const phone = formData.value.phone.trim()
+  const coverLetter = formData.value.coverLetter.trim()
+  const linkedin = formData.value.linkedin.trim()
+  const portfolio = formData.value.portfolio.trim()
+
+  if (!name || !email || !phone) {
+    showPopup(false, 'Please fill in Name, Email, and Phone.')
+    return
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showPopup(false, 'Please enter a valid email address.')
+    return
+  }
+
+  if (!/^(\+92|0)[0-9]{10}$/.test(phone)) {
+    showPopup(false, 'Phone must match 03001234567 or +923001234567.')
+    return
+  }
+
+  if (!coverLetter) {
+    showPopup(false, 'Please enter your cover letter.')
+    return
+  }
+
   if (!formData.value.resume) {
     showPopup(false, 'Please upload your CV/Resume before submitting.')
     return
   }
 
+  isSubmitting.value = true
   try {
     const payload = new FormData()
-    payload.append('career', props.careerId)
-    payload.append('name', formData.value.name)
-    payload.append('email', formData.value.email)
-    payload.append('phone', formData.value.phone)
-    payload.append('position', formData.value.position)
-    payload.append('cover_letter', formData.value.coverLetter)
+    payload.append('career', String(props.careerId))
+    payload.append('name', name)
+    payload.append('email', email)
+    payload.append('phone', phone)
+    payload.append('position', formData.value.position || props.selectedJob || '')
+    payload.append('cover_letter', coverLetter)
     payload.append('resume', formData.value.resume)
 
-    if (formData.value.linkedin) payload.append('linkedin', formData.value.linkedin)
-    if (formData.value.portfolio) payload.append('portfolio', formData.value.portfolio)
+    if (linkedin) payload.append('linkedin', linkedin)
+    if (portfolio) payload.append('portfolio', portfolio)
 
     const res = await API.post('applications/', payload)
     console.log('SUCCESS:', res.data)
     showPopup(true, 'Your application has been submitted successfully!')
 
-    // reset form
     formData.value = {
-      name: '', email: '', phone: '',
+      name: '',
+      email: '',
+      phone: '',
       position: props.selectedJob || '',
-      linkedin: '', portfolio: '',
-      coverLetter: '', resume: null
+      linkedin: '',
+      portfolio: '',
+      coverLetter: '',
+      resume: null
     }
   } catch (err) {
     console.error('ERROR:', err.response?.data || err)
-    showPopup(false, 'Something went wrong. Please try again.')
+    showPopup(false, extractErrorMessage(err.response?.data))
+  } finally {
+    isSubmitting.value = false
   }
 }
 </script>
 
 <template>
   <section class="form-section">
-
-    <!-- ✅ POPUP -->
+    <!-- POPUP -->
     <transition name="popup-fade">
       <div v-if="popup.show" :class="['popup-toast', popup.success ? 'popup-success' : 'popup-error']">
         <span class="popup-icon">{{ popup.success ? '✅' : '❌' }}</span>
@@ -90,7 +151,6 @@ const handleSubmit = async () => {
     </transition>
 
     <div class="form-card">
-
       <!-- CLOSE -->
       <button type="button" class="close-btn" @click="emit('close')">✕</button>
 
@@ -98,8 +158,7 @@ const handleSubmit = async () => {
       <div class="form-left">
         <h2 class="form-title">Apply for Position</h2>
 
-        <form @submit.prevent="handleSubmit" class="form-grid">
-
+        <form @submit.prevent="handleSubmit" class="form-grid" novalidate>
           <!-- POSITION -->
           <div class="field">
             <label>Position *</label>
@@ -110,11 +169,11 @@ const handleSubmit = async () => {
           <div class="grid-2">
             <div class="field">
               <label>Name *</label>
-              <input v-model="formData.name" class="form-input" required />
+              <input v-model="formData.name" class="form-input" />
             </div>
             <div class="field">
               <label>Email *</label>
-              <input v-model="formData.email" type="email" class="form-input" required />
+              <input v-model="formData.email" type="email" class="form-input" />
             </div>
           </div>
 
@@ -125,8 +184,6 @@ const handleSubmit = async () => {
               v-model="formData.phone"
               type="tel"
               class="form-input"
-              required
-              pattern="(\+92|0)[0-9]{10}"
               placeholder="03001234567"
             />
           </div>
@@ -146,14 +203,19 @@ const handleSubmit = async () => {
           <!-- COVER LETTER -->
           <div class="field">
             <label>Cover Letter *</label>
-            <textarea v-model="formData.coverLetter" class="form-input textarea" required></textarea>
+            <textarea v-model="formData.coverLetter" class="form-input textarea"></textarea>
           </div>
 
-          <!-- RESUME ✅ required indicator -->
+          <!-- RESUME -->
           <div class="field">
             <label>Resume * <span class="required-note">(PDF, DOC — required)</span></label>
             <div :class="['file-box', !formData.resume ? 'file-empty' : 'file-filled']">
-              <input type="file" accept=".pdf,.doc,.docx" @change="handleFileUpload" class="file-input" required />
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                @change="handleFileUpload"
+                class="file-input"
+              />
               <span class="file-icon">📄</span>
               <span class="file-label">
                 {{ formData.resume ? formData.resume.name : 'Click to upload your CV' }}
@@ -163,8 +225,9 @@ const handleSubmit = async () => {
           </div>
 
           <!-- BUTTON -->
-          <button type="submit" class="form-btn">Submit Application</button>
-
+          <button type="submit" class="form-btn" :disabled="isSubmitting">
+            {{ isSubmitting ? 'Submitting...' : 'Submit Application' }}
+          </button>
         </form>
       </div>
 
@@ -172,13 +235,12 @@ const handleSubmit = async () => {
       <div class="form-right">
         <img src="../assets/img/Project.webp" alt="Application preview" />
       </div>
-
     </div>
   </section>
 </template>
 
 <style scoped>
-/* ✅ POPUP */
+/* POPUP */
 .popup-toast {
   position: fixed;
   top: 24px;
@@ -193,7 +255,7 @@ const handleSubmit = async () => {
   font-weight: 600;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   min-width: 280px;
-  max-width: 400px;
+  max-width: 420px;
 }
 
 .popup-success {
@@ -369,10 +431,15 @@ const handleSubmit = async () => {
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.form-btn:hover {
+.form-btn:hover:not(:disabled) {
   background: linear-gradient(135deg, #8B5CF6 0%, #2563EB 100%);
   box-shadow: 0 0 20px rgba(99, 102, 241, 0.45);
   transform: translateY(-1px);
+}
+
+.form-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .form-right {
