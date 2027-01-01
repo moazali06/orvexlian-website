@@ -1,9 +1,30 @@
-# serializers.py
 from rest_framework import serializers
 from .models import *
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.conf import settings
+
+
+def _build_raw_file_url(file_field, request=None):
+    if not file_field:
+        return None
+    raw_val = str(file_field.name if hasattr(file_field, 'name') else file_field).strip()
+    if not raw_val:
+        return None
+    if raw_val.startswith(('http://', 'https://')):
+        return raw_val.replace('/image/upload/', '/raw/upload/', 1)
+
+    cloud_name = (
+        getattr(settings, 'CLOUDINARY_STORAGE', {}).get('CLOUD_NAME')
+        or getattr(settings, 'CLOUDINARY_CLOUD_NAME', '')
+    )
+    clean_path = raw_val.lstrip('/')
+    if cloud_name:
+        return f'https://res.cloudinary.com/{cloud_name}/raw/upload/{clean_path}'
+
+    url = file_field.url
+    return request.build_absolute_uri(url) if request else url
+
 
 class ExpertSerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
@@ -20,10 +41,13 @@ class ExpertSerializer(serializers.ModelSerializer):
             return url
         request = self.context.get('request')
         return request.build_absolute_uri(url) if request else url
+
+
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
         fields = '__all__'
+
 
 class BlogCategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -45,23 +69,8 @@ class CaseStudySerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_pdf_url(self, obj):
-        if not obj.pdf:
-            return None
-        raw_val = str(obj.pdf.name if hasattr(obj.pdf, 'name') else obj.pdf).strip()
-        if raw_val.startswith(('http://', 'https://')):
-            return raw_val.replace('/image/upload/', '/raw/upload/', 1)
+        return _build_raw_file_url(obj.pdf, self.context.get('request'))
 
-        cloud_name = (
-            getattr(settings, 'CLOUDINARY_STORAGE', {}).get('CLOUD_NAME')
-            or getattr(settings, 'CLOUDINARY_CLOUD_NAME', '')
-        )
-        clean_path = raw_val.lstrip('/')
-        if cloud_name:
-            return f'https://res.cloudinary.com/{cloud_name}/raw/upload/{clean_path}'
-
-        request = self.context.get('request')
-        url = obj.pdf.url
-        return request.build_absolute_uri(url) if request else url
 
 class CareerSerializer(serializers.ModelSerializer):
     class Meta:
@@ -80,20 +89,20 @@ class ContactInquirySerializer(serializers.ModelSerializer):
 class JobApplicationSerializer(serializers.ModelSerializer):
     linkedin = serializers.URLField(required=False, allow_blank=True, allow_null=True)
     portfolio = serializers.URLField(required=False, allow_blank=True, allow_null=True)
+    resume_url = serializers.SerializerMethodField()
 
     class Meta:
         model = JobApplication
         fields = '__all__'
 
-    # ✅ Convert empty strings to None before saving
+    def get_resume_url(self, obj):
+        return _build_raw_file_url(obj.resume, self.context.get('request'))
+
     def validate_linkedin(self, value):
         return value if value else None
 
     def validate_portfolio(self, value):
         return value if value else None
-
-
-
 
 
 User = get_user_model()

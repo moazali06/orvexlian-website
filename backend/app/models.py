@@ -36,8 +36,12 @@ class CloudinaryRawPDFStorage(Storage):
         data = content.read()
 
         clean_name = name.replace("\\", "/").lstrip("/")
-        base_name = clean_name.rsplit(".", 1)[0]
-        public_id = f"{base_name}.pdf" if not base_name.endswith(".pdf") else base_name
+        if "." in clean_name.rsplit("/", 1)[-1]:
+            base_name, ext = clean_name.rsplit(".", 1)
+            ext = ext.lower()
+            public_id = f"{base_name}.{ext}"
+        else:
+            public_id = f"{clean_name}.pdf"
 
         res = cloudinary.uploader.upload(
             data,
@@ -279,6 +283,8 @@ class JobApplication(models.Model):
     cover_letter = models.TextField(blank=True, null=True)
     resume = models.FileField(
         upload_to="job_applications/resumes/",
+        storage=CloudinaryRawPDFStorage(),
+        max_length=500,
         blank=True,
         null=True,
     )

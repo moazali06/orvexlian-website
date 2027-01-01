@@ -184,16 +184,19 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
     permission_classes = [AllowAny]
 
     def perform_create(self, serializer):
+        
         instance = serializer.save()
+        
 
         # ✅ Pakistan timezone — INSIDE function where instance exists
         pk_timezone = ZoneInfo('Asia/Karachi')
         applied_at_pk = instance.applied_at.astimezone(pk_timezone)
 
-        # ✅ Build full resume URL
+        # ✅ Build full resume URL (normalized to raw for Cloudinary docs/PDFs)
         resume_url = None
         if instance.resume:
-            resume_url = self.request.build_absolute_uri(instance.resume.url)
+            raw_url = self.request.build_absolute_uri(instance.resume.url)
+            resume_url = raw_url.replace('/image/upload/', '/raw/upload/', 1)
 
         # ✅ HTML Email Body
         html_message = f"""
@@ -289,7 +292,7 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
         Resume: {resume_url or 'No resume uploaded.'}
 
         Regards,
-        TechHyves System
+        ORVEXLIAN System
         """
 
         subject = f"New Job Application: {instance.position}"
